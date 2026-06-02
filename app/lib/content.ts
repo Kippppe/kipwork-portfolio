@@ -8,7 +8,7 @@ export const CONTACT_EMAIL = "kippeifujita81@gmail.com";
 export const brand = {
   name: "kip",
   initials: "K",
-  role: "ホテル特化・多言語サイト / Schema 実装",
+  role: "インバウンド多言語×構造化｜ホテル旗艦事例",
 };
 
 // SNS / 外部リンク（差し替えてください）
@@ -26,10 +26,10 @@ export const nav = [
   { href: "#connect", label: "Contact" },
 ];
 
-// HERO ─ 大胆タイポでホテル特化×代理店黒子を打ち出す
-// 中央行は5言語で循環。サイト自身が hreflang を演じる self-referential 演出。
+// HERO ─ インバウンド事業者直販ポジション。ホテルは旗艦事例として後段で証明。
+// 中央行は5言語で循環。サイト自身が hreflang を演じる self-referential 演出（多言語の中核proof）。
 export const hero = {
-  eyebrow: "Hotel-specialized · Multilingual web",
+  eyebrow: "Inbound · Multilingual × Structured",
   headlineEn: [
     "I build",
     "multilingual hotel sites", // ← この行は MultilingualHeadline で循環表示される
@@ -47,15 +47,15 @@ export const hero = {
   cycleDwell: 2.6,
   cycleSwap: 0.55,
   headlineJa:
-    "ホテルの現場が分かる、多言語実装エンジニア。",
+    "インバウンドに見つかる、多言語×構造化の実装屋。",
   subhead:
-    "Web制作代理店の黒子として、ホテルの多言語サイトと Schema・MEO を実装。検索・地図・AI に効く構造を、現場運用の視点で組み立てます。",
+    "インバウンド依存の宿泊・体験・飲食事業者へ、多言語×構造化（Schema/hreflang/MEO）を実装。検索・地図・AIに『見つかる』土台を、ホテル旗艦事例の現場知見で組み立てます。",
   proof: [
     "Schema 7型 0エラー",
     "hreflang 5言語",
-    "Next.js + AIO構造",
+    "Lighthouse SEO 100",
     "GBP 多言語MEO",
-    "ホテルフロント実務",
+    "ホテル旗艦事例",
   ],
   primaryCta: { label: "実装の相談をする", href: "#connect" },
   secondaryCta: { label: "実績を見る", href: "#work" },
@@ -70,7 +70,7 @@ export const about = {
   body: [
     "現職で浅草のホテル（OTHER SPACE Asakusa）の Web / SEO / オペレーションを担当。フロント実務を通じて、多言語ゲスト対応・予約導線・OTA と直予約の現実を肌で理解しています。",
     "翻訳屋でも純粋なエンジニアでもありません。両方の言語を持つから、検索とブランドの両面で効く実装に落とし込めます。",
-    "Web制作代理店の黒子として、貴社ブランドの裏側で多言語/構造化の実装部分を担います。",
+    "インバウンドに依存する宿泊・体験・飲食事業者の自社サイトを、多言語化と構造化（Schema/hreflang/MEO）で『見つかる』状態に整えます。",
   ],
   skills: [
     "Next.js",
@@ -161,7 +161,7 @@ export const techProof = {
   },
 };
 
-// EXPERIENCE ─ 縦タイムライン（プレースホルダ）。差し替えてください。
+// EXPERIENCE ─ 縦タイムライン（プレースホルダ）。
 export const experience = {
   eyebrow: "Experience",
   title: "経歴",
@@ -196,6 +196,6 @@ export const connect = {
   eyebrow: "Get in touch",
   bigText: "LET'S CONNECT",
   lead:
-    "ホテル / 宿泊施設の多言語サイト実装、Schema.org 構造化、MEO 整備について、代理店パートナーからのお問い合わせを歓迎します。",
+    "都内でインバウンド需要を抱える宿泊・体験・飲食事業者さまへ。お話を伺ったうえで、貴社サイト1ページの多言語×構造化サンプル（EN/zh-TW + Schema）を無償でお見せします。",
   email: CONTACT_EMAIL,
 };
