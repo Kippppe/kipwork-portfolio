@@ -27,6 +27,14 @@ export default function Footer() {
               {CONTACT_EMAIL}
             </a>
           </li>
+          <li>
+            <a
+              href="/privacy"
+              className="transition-colors hover:text-[color:var(--foreground)]"
+            >
+              プライバシーポリシー
+            </a>
+          </li>
           <li className="text-xs">© {year} {brand.name}</li>
         </ul>
       </div>
