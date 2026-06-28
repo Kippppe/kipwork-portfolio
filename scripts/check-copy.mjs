@@ -11,18 +11,21 @@ const ALWAYS_BANNED = [
 // 技術用語は「ユーザー向けコピー」では禁止だが、techProof（折りたたみの技術詳細）では許可。
 const USER_FACING_BANNED = ["hreflang", "Schema", "スキーマ", "MEO", "構造化", "JSON-LD"];
 
-// techProof export ブロックを除外（次の export const まで、または末尾まで）
-function stripTechProof(text) {
-  const start = text.indexOf("export const techProof");
+// 技術データ・ブロック（techProof / work）は折りたたみ/事例の技術詳細で許可 → 除外。
+function stripBlock(text, name) {
+  const start = text.indexOf(`export const ${name}`);
   if (start === -1) return text;
   const after = text.indexOf("\nexport const ", start + 1);
   const end = after === -1 ? text.length : after;
   return text.slice(0, start) + text.slice(end);
 }
+function stripTechBlocks(text) {
+  return ["techProof", "work"].reduce((acc, n) => stripBlock(acc, n), text);
+}
 
 const errors = [];
 for (const w of ALWAYS_BANNED) if (src.includes(w)) errors.push(`[全体禁止] ${w}`);
-const userFacing = stripTechProof(src);
+const userFacing = stripTechBlocks(src);
 for (const w of USER_FACING_BANNED) if (userFacing.includes(w)) errors.push(`[ユーザー向け禁止] ${w}`);
 
 if (errors.length) {

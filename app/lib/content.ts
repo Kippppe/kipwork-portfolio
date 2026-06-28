@@ -50,7 +50,7 @@ export const hero = {
   cycleSwap: 0.55,
   subhead:
     "浅草のホテル（92室ほどの規模）のフロントに立ちながら、その宿のホームページと海外向けの案内を、ひとりで受け持ってきました。現場とネット、両方が分かる人間です。",
-  proof: ["5言語", "Schema 0エラー", "検索評価 100点"], // ヘアラインのインライン列。専門語は最小
+  proof: ["5言語対応", "検索評価 100点", "全ページ 表示の誤り0"], // ヘアラインのインライン列・専門語を出さない
   primaryCta: { label: "無料で相談する", href: "#connect" },
   secondaryCta: { label: "実績を見る", href: "#proof" },
   // 実在のホテルサイト画面（大きく）
@@ -70,20 +70,12 @@ export const about = {
   ],
   trustLine: "大きなことは言いません。やったことと、後から確かめられることだけを、お見せします。",
   skills: [
-    "Next.js",
-    "TypeScript",
-    "App Router",
-    "Tailwind",
-    "Schema.org",
-    "hreflang",
-    "JSON-LD",
-    "GBP / MEO",
-    "GA4",
-    "Vercel",
-    "Cloudflare",
-    "i18n (EN/JA/KO/zh-CN/zh-TW)",
-    "Hotel ops",
-    "Front desk",
+    "多言語サイトの制作",
+    "検索・地図で見つかる対策",
+    "サイトの高速化",
+    "予約・問い合わせ導線づくり",
+    "Googleビジネスプロフィール運用",
+    "ホテルのフロント実務",
   ],
 };
 
