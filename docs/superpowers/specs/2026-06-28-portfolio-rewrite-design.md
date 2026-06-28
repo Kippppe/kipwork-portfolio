@@ -192,6 +192,8 @@
 **素材インベントリ（更新・確定）**
 - 実在・即使用: `work/otherspace.png`（**大きく・読めるサイズで主役に**）／`proof/schema-en|room|faq.png`／**hotel写真9枚（要・OTHER SPACE許諾）**／content.ts の実数値。`me.jpg` はユーザーが後日差し替え＝**本物が入るまで Aboutに顔写真枠を出さない**（プレースホルダ禁止＝real-or-omit。当面は写真なしの編集的Aboutで成立させる）。
 - **撮る/キャプチャして初めて使う（実在化タスク・実装計画に含める）**: 公開サイトの5言語実スクショ・Google検索結果・Maps/GBP・PageSpeed実画面・採用の求人原稿before/after・Kip本人/現場写真。→ **揃うまでそのブロックを本番に出さない（real-or-omit）**。捏造しない・描画値を"スクショ"と呼ばない。
+- **フォント（ユーザー提供・確定）**: Adobe Fonts(Typekit) kitId **`cay7yaf`**（源ノ明朝／TOT-雫花明朝 StdN／ゴシックの3書体を同梱）。kit CSS（`https://use.typekit.net/cay7yaf.css`）を root layout の `<head>` で読み込み、CSS変数 `--font-mincho`（源ノ明朝・見出し）／`--font-shizuka`（TOT-雫花・ロゴのみ）／`--font-gothic`（本文）に割当（system明朝/ゴシックをfallback）。**正確な font-family 名は kit 読込後に確認**（kitは412＝ドメイン許可必須。`localhost` ＋本番ドメインを Adobe Fonts のキット許可ドメインに追加）。`font-display: swap`。
+- **暫定ホテル写真（ユーザー指示）**: OTHER SPACE 実写が揃うまで**ランダムなホテル写真で代用**。ただし "準備中" 枠ではなく**実際の写真**を置く＝real-or-omit と両立（無料ライセンス＝Unsplash 等の上品なホテル/ロビー写真）。本番確定前に OTHER SPACE 実写（許諾後）へ差替え。
 
 ## 7. 確定コピー（本番文言・単一情報源は `app/lib/content.ts`）
 
