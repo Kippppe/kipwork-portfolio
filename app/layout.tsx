@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, brand } from "./lib/content";
 import LenisProvider from "./components/LenisProvider";
 
-// 見出し・本文ともに Inter に統一（精密スケール：tracking で階層を作る）
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const title = `${brand.name} — ${brand.role}`;
 const description =
-  "ホテル特化の多言語サイト実装。Next.js × Schema.org Hotel × hreflang で、EN/JA/KO/簡体/繁体の多言語と検索・地図・AI 最適化を、ホテル現場運用の視点で実装します。";
+  "浅草のホテルのフロント現場から、海外集客の多言語サイトと、求人・採用ページの改善をお手伝いします。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#FCFBF8",
 };
 
 export default function RootLayout({
@@ -49,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${inter.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/cay7yaf.css" />

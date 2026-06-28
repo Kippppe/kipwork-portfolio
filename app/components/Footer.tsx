@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-line bg-background">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          <span className="font-display font-semibold text-[color:var(--foreground)]">
+          <span className="font-mincho font-semibold text-[color:var(--foreground)]">
             {brand.name}
           </span>
           <span className="ml-3 hidden sm:inline">— {brand.role}</span>

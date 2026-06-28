@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const src = readFileSync(new URL("../app/lib/content.ts", import.meta.url), "utf8");
+const layoutSrc = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
 
 // 効果保証・誇張・本番プレースホルダ・専門用語CTA は ファイル全体で禁止
 const ALWAYS_BANNED = [
@@ -24,9 +25,15 @@ function stripTechBlocks(text) {
 }
 
 const errors = [];
-for (const w of ALWAYS_BANNED) if (src.includes(w)) errors.push(`[全体禁止] ${w}`);
+
+// ── content.ts チェック ──
+for (const w of ALWAYS_BANNED) if (src.includes(w)) errors.push(`[content.ts 全体禁止] ${w}`);
 const userFacing = stripTechBlocks(src);
-for (const w of USER_FACING_BANNED) if (userFacing.includes(w)) errors.push(`[ユーザー向け禁止] ${w}`);
+for (const w of USER_FACING_BANNED) if (userFacing.includes(w)) errors.push(`[content.ts ユーザー向け禁止] ${w}`);
+
+// ── layout.tsx チェック（メタデータはユーザー向けコピー扱い・techProof 免除なし）──
+for (const w of ALWAYS_BANNED) if (layoutSrc.includes(w)) errors.push(`[layout.tsx 全体禁止] ${w}`);
+for (const w of USER_FACING_BANNED) if (layoutSrc.includes(w)) errors.push(`[layout.tsx ユーザー向け禁止] ${w}`);
 
 if (errors.length) {
   console.error("コピー・ガード違反:", errors.join(", "));

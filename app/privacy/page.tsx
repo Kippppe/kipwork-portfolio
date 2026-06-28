@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="font-display text-lg font-semibold tracking-tight text-[color:var(--foreground)]">
+      <h2 className="font-mincho text-lg font-semibold tracking-tight text-[color:var(--foreground)]">
         {title}
       </h2>
       <div className="mt-4 space-y-4 text-sm leading-7 text-[color:var(--muted)]">
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         ← {brand.name}
       </Link>
 
-      <h1 className="font-display mt-8 text-[clamp(2rem,6vw,3rem)] font-bold leading-[1.05] tracking-tighter text-[color:var(--foreground)]">
+      <h1 className="font-mincho mt-8 text-[clamp(2rem,6vw,3rem)] font-bold leading-[1.05] tracking-tighter text-[color:var(--foreground)]">
         プライバシーポリシー
       </h1>
       <p className="mt-4 text-sm text-[color:var(--muted)]">最終改定日：{UPDATED}</p>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           連絡先：
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="text-[color:var(--foreground)] underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-[color:var(--accent)]"
+            className="text-[color:var(--foreground)] underline decoration-line underline-offset-4 transition-colors hover:decoration-[color:var(--accent)]"
           >
             {CONTACT_EMAIL}
           </a>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
-      <div className="mt-16 border-t border-white/5 pt-8">
+      <div className="mt-16 border-t border-line pt-8">
         <Link
           href="/"
           className="text-sm text-[color:var(--muted)] transition-colors hover:text-[color:var(--foreground)]"

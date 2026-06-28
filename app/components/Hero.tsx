@@ -1,15 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { hero } from "../lib/content";
-import { EASE_OUT } from "../lib/motion";
 import BrowserFrame from "./BrowserFrame";
 import MultilingualHeadline from "./MultilingualHeadline";
 import FadeIn from "./FadeIn";
 
 export default function Hero() {
-  const reduce = useReducedMotion();
 
   return (
     <section id="top" className="relative bg-background">

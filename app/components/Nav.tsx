@@ -11,7 +11,7 @@ export default function Nav() {
       >
         {/* Logo lockup */}
         <a href="#top" className="flex flex-col leading-none cursor-pointer">
-          <span className="font-mincho text-[17px] text-foreground tracking-[0.05em]">
+          <span className="font-shizuka text-[17px] text-foreground tracking-[0.05em]">
             {logo.wordmark}
           </span>
           <span className="text-[8px] text-muted tracking-[0.3em] mt-0.5">

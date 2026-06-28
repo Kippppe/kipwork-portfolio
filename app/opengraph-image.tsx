@@ -2,11 +2,15 @@ import { ImageResponse } from "next/og";
 import { SITE_URL } from "./lib/content";
 
 export const alt =
-  "kip — Multilingual hotel websites, built to be found. Schema.org, hreflang, and Next.js implementation.";
+  "Kip Work — 浅草の現場から、海外集客の多言語サイトと求人・採用ページの改善をお手伝いします。";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const ACCENT = "#5e6ad2";
+const PAGE_BG = "#FCFBF8";
+const INK = "#1F1F1F";
+const WALNUT = "#6B5A48";
+const MUTED = "#6B6B6B";
+const LINE = "#E9E6E2";
 
 export default function OpengraphImage() {
   const host = SITE_URL.replace(/^https?:\/\//, "");
@@ -20,14 +24,13 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0a0a0a",
-          backgroundImage:
-            "radial-gradient(900px circle at 10% 6%, rgba(94,106,210,0.30), transparent 45%), radial-gradient(820px circle at 94% 96%, rgba(139,92,246,0.26), transparent 45%)",
+          backgroundColor: PAGE_BG,
           padding: "76px 84px",
-          color: "#ededed",
+          color: INK,
           fontFamily: "sans-serif",
         }}
       >
+        {/* ── ヘッダー: ロゴ ── */}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div
             style={{
@@ -37,66 +40,70 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 9999,
-              border: "1px solid rgba(255,255,255,0.22)",
-              backgroundColor: "rgba(255,255,255,0.05)",
+              border: `1px solid ${LINE}`,
+              backgroundColor: "#FFFFFF",
               fontSize: 32,
               fontWeight: 700,
+              color: WALNUT,
             }}
           >
             K
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#8a8f98", letterSpacing: 2 }}>
-            kipwork
+          <div style={{ display: "flex", fontSize: 26, color: MUTED, letterSpacing: 2 }}>
+            Kip Work
           </div>
         </div>
 
+        {/* ── メインコピー ── */}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              fontSize: 26,
-              letterSpacing: 8,
-              color: "#8a8f98",
+              fontSize: 22,
+              letterSpacing: 6,
+              color: WALNUT,
               marginBottom: 26,
             }}
           >
-            HOTEL-SPECIALIZED · MULTILINGUAL WEB
+            浅草 · 現場を知るWebの相談
           </div>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 82,
+              fontSize: 76,
               fontWeight: 800,
-              lineHeight: 1.04,
-              letterSpacing: -2,
+              lineHeight: 1.06,
+              letterSpacing: -1,
+              color: INK,
             }}
           >
-            <div style={{ display: "flex" }}>Multilingual hotel sites,</div>
-            <div style={{ display: "flex", color: ACCENT }}>built to be found.</div>
+            <div style={{ display: "flex" }}>海外集客と採用、</div>
+            <div style={{ display: "flex", color: WALNUT }}>現場から一緒に。</div>
           </div>
         </div>
 
+        {/* ── フッター: タグ + URL ── */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: 14 }}>
-            {["Schema.org", "hreflang ×5", "Next.js", "Local SEO"].map((t) => (
+            {["多言語サイト", "海外集客", "求人・採用支援", "浅草"].map((t) => (
               <div
                 key={t}
                 style={{
                   display: "flex",
                   padding: "10px 20px",
                   borderRadius: 9999,
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  backgroundColor: "rgba(255,255,255,0.03)",
-                  fontSize: 24,
-                  color: "rgba(237,237,237,0.85)",
+                  border: `1px solid ${LINE}`,
+                  backgroundColor: "#FFFFFF",
+                  fontSize: 22,
+                  color: MUTED,
                 }}
               >
                 {t}
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "#8a8f98" }}>{host}</div>
+          <div style={{ display: "flex", fontSize: 22, color: MUTED }}>{host}</div>
         </div>
       </div>
     ),
