@@ -6,9 +6,15 @@ export const SITE_URL =
 export const CONTACT_EMAIL = "kippeifujita81@gmail.com";
 
 export const brand = {
-  name: "kip",
+  name: "Kip Work",
   initials: "K",
-  role: "インバウンド多言語×構造化｜ホテル旗艦事例",
+  role: "現場を知る Web コンサル｜浅草・インバウンド/採用のWeb支援",
+};
+
+export const logo = {
+  wordmark: "Kip Work",            // 源ノ明朝
+  descriptor: "WEB GROWTH STUDIO — ASAKUSA", // 極小ゴシック・トラッキング大
+  mark: "Kip",                     // TOT-雫花明朝にじみ（ファビコン/フッター用）
 };
 
 // SNS / 外部リンク（差し替えてください）
@@ -20,58 +26,49 @@ export const social = {
 };
 
 export const nav = [
-  { href: "#about", label: "About" },
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#connect", label: "Contact" },
+  { href: "#inbound", label: "海外集客" },
+  { href: "#recruiting", label: "求人・採用支援" },
+  { href: "#proof", label: "実績" },
+  { href: "#about", label: "私について" },
+  { href: "#connect", label: "相談する" },
 ];
 
-// HERO ─ インバウンド事業者直販ポジション。ホテルは旗艦事例として後段で証明。
-// 中央行は5言語で循環。サイト自身が hreflang を演じる self-referential 演出（多言語の中核proof）。
+// HERO ─ サービス主役ポジション。現場を知るWebコンサルとして2事業を共通の一言で提示。
+// 2行目は5言語で循環。サイト自身が多言語対応の自己証明。
 export const hero = {
-  eyebrow: "Inbound · Multilingual × Structured",
-  headlineEn: [
-    "I build",
-    "multilingual hotel sites", // ← この行は MultilingualHeadline で循環表示される
-    "that get found.",
-  ],
-  // 中央行の多言語版。同じ意味を5言語で表記。
+  eyebrow: "現場を知る Web コンサル ／ 浅草",
+  headlineLines: ["現場を知っている。", `だから、“来てほしい人”に`, "届くサイトがつくれる。"],
+  // 2行目に 5言語循環（多言語の自己証明）。意味は「来てほしい人」と整合する語に。
   headlineCycle: [
-    { lang: "en",    text: "multilingual hotel sites", hreflang: "en" },
-    { lang: "ja",    text: "多言語ホテルサイト",         hreflang: "ja" },
-    { lang: "ko",    text: "다국어 호텔 사이트",          hreflang: "ko" },
-    { lang: "zh-CN", text: "多语言酒店网站",            hreflang: "zh-CN" },
-    { lang: "zh-TW", text: "多語言飯店網站",            hreflang: "zh-TW" },
+    { lang: "ja", text: "来てほしい人に", hreflang: "ja" },
+    { lang: "en", text: "the right people", hreflang: "en" },
+    { lang: "ko", text: "원하는 손님에게", hreflang: "ko" },
+    { lang: "zh-CN", text: "想来的客人", hreflang: "zh-CN" },
+    { lang: "zh-TW", text: "想來的客人", hreflang: "zh-TW" },
   ],
-  // 各言語の表示秒数 / 切替アニメ秒数
   cycleDwell: 2.6,
   cycleSwap: 0.55,
-  headlineJa:
-    "インバウンドに見つかる、多言語×構造化の実装屋。",
   subhead:
-    "インバウンド依存の宿泊・体験・飲食事業者へ、多言語×構造化（Schema/hreflang/MEO）を実装。検索・地図・AIに『見つかる』土台を、ホテル旗艦事例の現場知見で組み立てます。",
-  proof: [
-    "Schema 7型 0エラー",
-    "hreflang 5言語",
-    "Lighthouse SEO 100",
-    "GBP 多言語MEO",
-    "ホテル旗艦事例",
-  ],
-  primaryCta: { label: "実装の相談をする", href: "#connect" },
-  secondaryCta: { label: "実績を見る", href: "#work" },
+    "浅草のホテル（92室ほどの規模）のフロントに立ちながら、その宿のホームページと海外向けの案内を、ひとりで受け持ってきました。現場とネット、両方が分かる人間です。",
+  proof: ["5言語", "Schema 0エラー", "検索評価 100点"], // ヘアラインのインライン列。専門語は最小
+  primaryCta: { label: "無料で相談する", href: "#connect" },
+  secondaryCta: { label: "実績を見る", href: "#proof" },
+  // 実在のホテルサイト画面（大きく）
+  heroShot: { src: "/work/otherspace.png", url: "otherspacehotel.com/en", alt: "OTHER SPACE Hotel 浅草の英語版サイト画面" },
 };
 
 // ABOUT
 export const about = {
   eyebrow: "About",
-  title: "ホテル現場とコードを\n両方知っている、数少ない実装者。",
-  // /public/me.jpg にファイルを置けば自動で表示される
+  title: "現場の困りごとと、ネットの仕組み。その両方が分かる人間です",
+  // /public/me.jpg にファイルを置けば自動で表示される（未設定時はイニシャル「K」フォールバック）
   portrait: "/me.jpg",
   body: [
-    "現職で浅草のホテル（OTHER SPACE Asakusa）の Web / SEO / オペレーションを担当。フロント実務を通じて、多言語ゲスト対応・予約導線・OTA と直予約の現実を肌で理解しています。",
-    "翻訳屋でも純粋なエンジニアでもありません。両方の言語を持つから、検索とブランドの両面で効く実装に落とし込めます。",
-    "インバウンドに依存する宿泊・体験・飲食事業者の自社サイトを、多言語化と構造化（Schema/hreflang/MEO）で『見つかる』状態に整えます。",
+    "私は今も、浅草のホテル（92室ほどの規模）のフロントに立っています。チェックインのお客様を迎え、外国の方の問い合わせに応じ、そのかたわらで、同じ宿のホームページと海外向けの発信も受け持ってきました。だから、現場の忙しさも、人手の悩みも、ネットがうまくいかないもどかしさも、頭ではなく身体で分かっているつもりです。",
+    "翻訳だけの会社でも、機械のことだけ分かる技術屋でもありません。お客様と直接向き合う現場と、その裏側の仕組み。そのちょうど間に立って、あなたの言葉でお話しできる——そこが私の取り柄です。だから、横文字や専門用語であなたを置いていくことはしません。",
+    "正直にお伝えします。私は「たくさんの会社を成功させてきた大ベテラン」ではありません。実物と、確かめられる事実だけを持って、一軒ずつ向き合っている途中です。だからこそ、できないことを「できます」とは言いません。やることと、整う状態を、その都度はっきりお伝えします。",
   ],
+  trustLine: "大きなことは言いません。やったことと、後から確かめられることだけを、お見せします。",
   skills: [
     "Next.js",
     "TypeScript",
@@ -88,6 +85,43 @@ export const about = {
     "Hotel ops",
     "Front desk",
   ],
+};
+
+// FORK ─ Hero直下の2事業分岐カード
+export const fork = {
+  inbound: {
+    href: "#inbound",
+    title: "海外のお客様に来てほしい",
+    sub: "宿・飲食・体験のお店の方へ",
+    cta: "詳しく見る",
+  },
+  recruiting: {
+    href: "#recruiting",
+    title: "求人に応募が来ない",
+    sub: "人を探している会社の方へ",
+    cta: "詳しく見る",
+  },
+};
+
+// TRACK INBOUND ─ トラック①：インバウンド集客
+export const trackInbound = {
+  index: "01",
+  eyebrow: "海外集客",
+  title: "世界中から、見つけてもらう。",
+  value: "海外のお客様が自国の言葉で見つけ、地図にも正しく出る土台を整えます。",
+  points: ["多言語で正しく表示される", "検索・地図・AIに見つかる", "地図・口コミに多言語で出る"],
+  cta: { label: "海外集客の相談をする", href: "#connect" },
+};
+
+// TRACK RECRUITING ─ トラック②：採用ページ改善
+export const trackRecruiting = {
+  index: "02",
+  eyebrow: "求人・採用支援",
+  title: "応募が来る原稿に、書き直す。",
+  value: "求人を出しても応募が来ない会社に、応募したくなる求人原稿と、即時の自動返信を用意します。",
+  points: ["応募が来る求人原稿に書き直す", "応募者へその場で自動返信", "求人票の的確表示チェック"],
+  honest: "事例はこれから。だからこそ最初の1社として、誠実に伴走します。",
+  cta: { label: "求人・採用の相談をする", href: "#connect" },
 };
 
 // WORK
@@ -161,7 +195,7 @@ export const techProof = {
   },
 };
 
-// EXPERIENCE ─ 縦タイムライン（プレースホルダ）。
+// EXPERIENCE ─ 縦タイムライン。About 近傍に配置し「私が何者か」の信頼裏付けとして機能。
 export const experience = {
   eyebrow: "Experience",
   title: "経歴",
@@ -191,11 +225,16 @@ export const experience = {
   ],
 };
 
-// CONNECT
+// CONNECT ─ 共通CTA。無料teardown申込。
 export const connect = {
   eyebrow: "Get in touch",
-  bigText: "LET'S CONNECT",
+  title: "まずは無料で、あなたのお店・求人を見せてください。",
   lead:
-    "都内でインバウンド需要を抱える宿泊・体験・飲食事業者さまへ。お話を伺ったうえで、貴社サイト1ページの多言語×構造化サンプル（EN/zh-TW + Schema）を無償でお見せします。",
-  email: CONTACT_EMAIL,
+    `あなたの実際のホームページ、または今出している求人を、私が拝見します。そして"見つけてもらえていない理由"を3つ、直し方を添えて、無料でお見せします。売り込みの長話はしません。お名前と、見てほしいページのアドレスだけ送っていただければ、あとは私が見ます。`,
+  scarcity:
+    "一軒ずつ手で見るので、お受けできるのは少しの数社だけです。今は特に、浅草・近隣の宿やお店、求人でお困りの中小企業の方を先着で承っています。",
+  pricePolicy:
+    "料金はこの場では出していません。何にいくらかかるか、本当に必要かどうかは、一度ゆっくりお話ししたうえでご相談させてください。",
+  primaryCta: { label: "無料で相談する", href: "mailto:kippeifujita81@gmail.com" },
+  email: "kippeifujita81@gmail.com",
 };
