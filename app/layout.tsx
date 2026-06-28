@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, brand } from "./lib/content";
-import CustomCursor from "./components/CustomCursor";
 import LenisProvider from "./components/LenisProvider";
 
 // 見出し・本文ともに Inter に統一（精密スケール：tracking で階層を作る）
@@ -52,9 +51,11 @@ export default function RootLayout({
       lang="ja"
       className={`${inter.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="stylesheet" href="https://use.typekit.net/cay7yaf.css" />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <LenisProvider />
-        <CustomCursor />
         {children}
       </body>
     </html>
