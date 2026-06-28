@@ -1,134 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --muted: #8a8f98;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #5e6ad2;
-  --accent-2: #8b5cf6;
-  /* 強めのイージング（標準CSSは弱い）— UIインタラクション全体で共有（Tailwind: ease-[var(--ease-out)]） */
+  --background: #FCFBF8;
+  --surface: #FFFFFF;
+  --foreground: #1F1F1F;
+  --muted: #6B6B6B;
+  --line: #E9E6E2;
+  --line-strong: #D7D5D0;
+  --accent: #6B5A48;
+  --accent-hover: #5A4B3C;
+  --ink-band: #2A2620; /* 写真オーバーレイ帯 */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Adobe Fonts(kit cay7yaf) — 正確な family 名は Task 2 で kit 読込後に確定し差替える */
+  --font-mincho: "source-han-serif-japanese", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  --font-shizuka: var(--font-mincho); /* Task 2 で TOT-雫花の family に差替え */
+  --font-gothic: "source-han-sans-japanese", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --font-display: var(--font-sans), "Inter", system-ui, sans-serif;
-  --font-sans: var(--font-sans), "Inter", system-ui, sans-serif;
+  --color-accent-hover: var(--accent-hover);
+  --color-ink-band: var(--ink-band);
+  --font-mincho: var(--font-mincho);
+  --font-gothic: var(--font-gothic);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   background: var(--background);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), "Inter", "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  font-family: var(--font-gothic);
+  font-size: 16px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "ss01", "cv11";
   overflow-x: hidden;
 }
 
-.font-display {
-  font-family: var(--font-display);
-  font-feature-settings: "ss01", "cv11";
-  letter-spacing: -0.025em;
-}
+.font-mincho { font-family: var(--font-mincho); }
+.font-shizuka { font-family: var(--font-shizuka); }
 
-::selection {
-  background: var(--accent);
-  color: #ffffff;
-}
+::selection { background: var(--accent); color: #ffffff; }
 
-/* キーボードフォーカス：cursor:none 環境でも操作位置が分かるように */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* 微細グリッド */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
-}
+.tabular { font-variant-numeric: tabular-nums; }
 
-/* SVGノイズ */
-.bg-noise {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.45'/></svg>");
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-}
-
-/* グロー球 */
-.glow-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(120px);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* モバイルでは球が画面を覆い過ぎるため発色を抑える */
-@media (max-width: 640px) {
-  .glow-orb {
-    opacity: 0.3;
-    filter: blur(90px);
-  }
-}
-
-/* カスタムカーソル：標準カーソルを薄く（モバイルは無効） */
-@media (hover: hover) and (pointer: fine) {
-  body { cursor: none; }
-  a, button, [data-cursor="link"] { cursor: none; }
-}
-
-/* グリッチ */
-@keyframes glitch-x {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-2px, 1px); }
-  40% { transform: translate(2px, -1px); }
-  60% { transform: translate(-1px, -2px); }
-  80% { transform: translate(1px, 2px); }
-}
-.glitch-hover:hover .glitch-layer-1 {
-  animation: glitch-x 0.4s steps(2) infinite;
-  color: var(--accent);
-  mix-blend-mode: screen;
-}
-.glitch-hover:hover .glitch-layer-2 {
-  animation: glitch-x 0.4s steps(2) infinite reverse;
-  color: var(--accent-2);
-  mix-blend-mode: screen;
-}
-
-/* スクロールヒント */
+/* スクロールヒント（静か） */
 @keyframes scroll-hint {
   0% { transform: translateY(0); opacity: 0; }
   30% { opacity: 1; }
   100% { transform: translateY(14px); opacity: 0; }
 }
-.scroll-hint span {
-  animation: scroll-hint 1.8s ease-in-out infinite;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
+.scroll-hint span { animation: scroll-hint 1.8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -136,5 +77,4 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  body { cursor: auto; }
 }
