@@ -8,7 +8,7 @@ import { splitGraphemes } from "../lib/text";
 export type HeadlineVariant = {
   lang: string;
   text: string;
-  hreflang: string;
+  hreflang?: string;
 };
 
 type Props = {

@@ -40,11 +40,11 @@ export const hero = {
   headlineLines: ["現場を知っている。", `だから、“来てほしい人”に`, "届くサイトがつくれる。"],
   // 2行目に 5言語循環（多言語の自己証明）。意味は「来てほしい人」と整合する語に。
   headlineCycle: [
-    { lang: "ja", text: "来てほしい人に", hreflang: "ja" },
-    { lang: "en", text: "the right people", hreflang: "en" },
-    { lang: "ko", text: "원하는 손님에게", hreflang: "ko" },
-    { lang: "zh-CN", text: "想来的客人", hreflang: "zh-CN" },
-    { lang: "zh-TW", text: "想來的客人", hreflang: "zh-TW" },
+    { lang: "ja", text: "来てほしい人に" },
+    { lang: "en", text: "the right people" },
+    { lang: "ko", text: "원하는 손님에게" },
+    { lang: "zh-CN", text: "想来的客人" },
+    { lang: "zh-TW", text: "想來的客人" },
   ],
   cycleDwell: 2.6,
   cycleSwap: 0.55,
@@ -211,8 +211,8 @@ export const experience = {
       role: "Web / SEO / オペレーション",
       org: "OTHER SPACE Asakusa",
       summary:
-        "OTHER SPACE Hotel Asakusaの自社サイト実装・運用、SEO/MEO/AIO戦略、フロント実務。多言語実装と GBP 運用で訪日インバウンド導線を整備。",
-      tags: ["Next.js", "Schema.org", "GBP", "Front desk"],
+        "OTHER SPACE Hotel Asakusa の自社サイトの制作・運用、検索と地図での集客、フロント実務。多言語化と地図の整備で、海外のお客様の導線をつくりました。",
+      tags: ["多言語サイト制作", "検索・地図対策", "フロント実務"],
     },
   ],
 };
