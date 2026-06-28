@@ -3,8 +3,8 @@ import { brand, CONTACT_EMAIL, nav } from "../lib/content";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/5 bg-[color:var(--background)]">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 text-sm text-[color:var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line bg-background">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-12 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           <span className="font-display font-semibold text-[color:var(--foreground)]">
             {brand.name}

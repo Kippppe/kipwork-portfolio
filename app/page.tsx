@@ -1,9 +1,11 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import BuildingToJsonLd from "./components/BuildingToJsonLd";
+import ServiceFork from "./components/ServiceFork";
+import TrackInbound from "./components/TrackInbound";
+import TrackRecruiting from "./components/TrackRecruiting";
+import Proof from "./components/Proof";
+import PhotoBand from "./components/PhotoBand";
 import About from "./components/About";
-import Work from "./components/Work";
-import TechProof from "./components/TechProof";
 import Experience from "./components/Experience";
 import Connect from "./components/Connect";
 import Footer from "./components/Footer";
@@ -13,25 +15,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: brand.name,
-  description: brand.role,
+  description: "浅草のホテル現場を知る個人のWeb支援。海外集客の多言語サイトと、求人・採用ページの改善。",
   url: SITE_URL,
   email: CONTACT_EMAIL,
   areaServed: "JP",
-  knowsAbout: [
-    "Schema.org structured data",
-    "hreflang internationalization",
-    "Next.js",
-    "Hotel website development",
-    "Local SEO / MEO",
-    "Multilingual web (EN/JA/KO/zh-CN/zh-TW)",
-  ],
-  makesOffer: {
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: "ホテル特化 多言語サイト / Schema.org 実装",
-    },
-  },
+  knowsAbout: ["多言語ウェブ", "ローカル検索", "Next.js", "ホテルのウェブ", "求人・採用ページ"],
 };
 
 export default function Home() {
@@ -44,10 +32,17 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <BuildingToJsonLd />
+        <ServiceFork />
+        <TrackInbound />
+        <TrackRecruiting />
+        <Proof />
+        <PhotoBand
+          src="/interim/hotel-band.jpg"
+          alt="浅草の街並み（東京スカイツリー）"
+          quote={"派手さより、丁寧さ。\n現場を知る人間が、つくります。"}
+          caption="KIP FUJITA — ASAKUSA, TOKYO"
+        />
         <About />
-        <Work />
-        <TechProof />
         <Experience />
         <Connect />
       </main>
