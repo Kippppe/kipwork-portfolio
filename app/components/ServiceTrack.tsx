@@ -9,7 +9,7 @@ export default function ServiceTrack({
 }) {
   return (
     <section id={id} className="border-t border-line">
-      <div className={`mx-auto grid max-w-6xl items-center gap-10 px-6 py-24 md:grid-cols-2 md:py-32 ${reverse ? "md:[&>*:first-child]:order-2" : ""}`}>
+      <div className={`mx-auto grid max-w-6xl items-center gap-x-12 gap-y-8 px-6 py-16 md:grid-cols-2 md:py-24 ${reverse ? "md:[&>*:first-child]:order-2" : ""}`}>
         <FadeIn>
           <p className="text-[11px] tracking-[0.12em] text-accent">{index} ／ {eyebrow}</p>
           <h2 className="font-mincho mt-3 text-[clamp(1.5rem,3.5vw,2.1rem)] leading-[1.5] text-foreground">{title}</h2>
