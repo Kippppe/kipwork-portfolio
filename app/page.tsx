@@ -1,6 +1,5 @@
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import ServiceFork from "./components/ServiceFork";
+import HeroSequence from "./components/HeroSequence";
 import TrackInbound from "./components/TrackInbound";
 import TrackRecruiting from "./components/TrackRecruiting";
 import Proof from "./components/Proof";
@@ -29,10 +28,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Nav />
+      <Nav overlay />
       <main className="flex-1">
-        <Hero />
-        <ServiceFork />
+        <HeroSequence />
         <TrackInbound />
         <TrackRecruiting />
         <Proof />

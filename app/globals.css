@@ -53,6 +53,253 @@ body {
 .font-mincho { font-family: var(--font-mincho); }
 .font-shizuka { font-family: var(--font-shizuka); }
 
+/* ── ヒーロー v4（Walnut PCB Convergence）─────────────────────────
+   Swiss格子に約100の多言語ラベル、中央キーフレーズへ直交(PCB)配線。
+   中央→各語へパルスが走り配線が描かれ、到達でラベルが点灯。完了後は完全静止。
+   ライト×ウォルナット。CSSキーフレーム駆動（60fps・rAF非依存の静止保証）。 */
+
+/* スクロールロック：イントロ完了まで（lenisBus が html に付与・解除する）。 */
+.scroll-locked,
+.scroll-locked body {
+  overflow: hidden !important;
+}
+
+.hero-net { transform: translateZ(0); } /* 一度だけレイヤー昇格 */
+
+/* コネクタ層（0..1000 を全面に伸張） */
+.hero-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* 上下端のソフトフェード（上＝透明ナビ裏のラベルを溶かす／下＝余白へ。プレミアムなヴィネット） */
+.hero-svg,
+.hero-labels {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+/* コネクタ：ベース（リビール） */
+.hero-base {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.is-playing .hero-base {
+  animation: heroReveal 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+}
+
+/* コネクタ：パルス（ウォルナットのコメット＋ソフトブルーム） */
+.hero-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0.12 0.88;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+/* コネクタ：ソフトブルーム（コメット下の太く淡いウォルナット帯＝SVGフィルタ不使用でglowを表現） */
+.hero-bloom {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0.16 0.84;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.is-playing .hero-pulse {
+  animation: heroComet 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+}
+.is-playing .hero-bloom {
+  animation: heroBloom 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+}
+
+@keyframes heroReveal {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  12% { opacity: 0.6; }
+  100% { stroke-dashoffset: 0; opacity: 0.6; }
+}
+@keyframes heroComet {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  13% { opacity: 0.92; }
+  65% { opacity: 0.92; }
+  100% { stroke-dashoffset: -0.12; opacity: 0; }
+}
+@keyframes heroBloom {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  13% { opacity: 0.16; }
+  65% { opacity: 0.16; }
+  100% { stroke-dashoffset: -0.16; opacity: 0; }
+}
+
+/* アニメ中のみレイヤー昇格（will-change リーク回避：done で .is-playing が外れ自動解放） */
+.is-playing .hero-base,
+.is-playing .hero-pulse,
+.is-playing .hero-bloom { will-change: stroke-dashoffset, opacity; }
+.is-playing .hero-label,
+.is-playing .hero-cta,
+.is-playing .hero-central { will-change: transform, opacity; }
+
+/* ラベル層（多言語・グリッドセル中央・ミュート色） */
+.hero-labels { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.hero-label {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(1);
+  font-family: var(--font-gothic);
+  font-size: clamp(9px, 0.8vw, 11.5px);
+  line-height: 1;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 7vw; /* 列ピッチ(100/13≈7.7vw)未満＝言語に依らず重ならない保証 */
+  opacity: 0;
+}
+.is-playing .hero-label {
+  animation: heroLabel 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--ld, 0s) both;
+}
+@keyframes heroLabel {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); text-shadow: none; }
+  45% { text-shadow: 0 0 7px rgba(107, 90, 72, 0.42); }
+  100% { opacity: var(--tier, 0.7); transform: translate(-50%, -50%) scale(1); text-shadow: none; }
+}
+@media (max-width: 680px) {
+  .hero-label { max-width: 16vw; font-size: clamp(8px, 2.4vw, 11px); }
+}
+
+/* 中央キーフレーズ（恒久・KO内中央） */
+.hero-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  text-align: center;
+  width: min(54vw, 680px);
+  opacity: 0;
+}
+.is-playing .hero-central {
+  animation: heroHead 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+.hero-central .hero-line1,
+.hero-central .hero-line2 {
+  display: block;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+  font-size: clamp(26px, 4.2vw, 56px);
+}
+.hero-central .hero-line1 { color: var(--foreground); }
+.hero-central .hero-line2 { color: var(--accent); }
+@keyframes heroHead {
+  0% { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); }
+  100% { opacity: 1; transform: translate(-50%, -50%); }
+}
+@media (max-width: 560px) {
+  .hero-central { width: min(86vw, 360px); }
+  .hero-central .hero-line1,
+  .hero-central .hero-line2 { font-size: clamp(18px, 5.6vw, 26px); }
+}
+
+/* CTA（シャープ角・最終で出現） */
+.hero-cta-row {
+  position: absolute;
+  left: 50%;
+  top: 62%; /* 見出し直下・KO バンド内（無ラベル帯） */
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 14px;
+}
+.hero-cta {
+  border-radius: 0;
+  font-family: var(--font-gothic);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding: 14px 26px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.hero-cta--primary { background: var(--accent); color: #fcfbf8; }
+.hero-cta--primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 14px 36px -14px rgba(107, 90, 72, 0.5); }
+.hero-cta--secondary { background: var(--surface); border: 1px solid var(--line-strong); color: var(--foreground); }
+.hero-cta--secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+.is-playing .hero-cta {
+  animation: heroCta 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--cta-d, 2.3s) both;
+}
+@keyframes heroCta {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+  .hero-cta-row { flex-direction: column; top: 56%; width: min(88vw, 420px); }
+  .hero-cta { width: 100%; }
+}
+
+/* スキップ */
+.hero-skip {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 40;
+  font-family: var(--font-gothic);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.hero-skip:hover { color: var(--foreground); }
+
+/* 最終静止（done）— rAF 非依存で全要素を最終状態にピン留め（背景タブ停止・reduced・再訪・スキップの保険）。 */
+.hero-done .hero-base { stroke-dashoffset: 0 !important; opacity: 0.6 !important; animation: none !important; }
+.hero-done .hero-pulse,
+.hero-done .hero-bloom { display: none !important; }
+.hero-done .hero-label {
+  opacity: var(--tier, 0.7) !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+.hero-done .hero-central { opacity: 1 !important; transform: translate(-50%, -50%) !important; animation: none !important; }
+.hero-done .hero-cta { opacity: 1 !important; transform: translateY(0) !important; animation: none !important; }
+.hero-done .hero-skip { display: none; }
+
+/* reduced-motion：アニメさせず最終状態（パルスは隠す）。 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse,
+  .hero-bloom { display: none !important; }
+  .hero-base { stroke-dashoffset: 0 !important; opacity: 0.6 !important; animation: none !important; }
+  .hero-label { opacity: var(--tier, 0.7) !important; transform: translate(-50%, -50%) scale(1) !important; animation: none !important; }
+  .hero-central { opacity: 1 !important; animation: none !important; }
+  .hero-cta { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+/* JS 無効：最終状態を表示（パルス非表示）。 */
+@media (scripting: none) {
+  .hero-pulse,
+  .hero-bloom { display: none !important; }
+  .hero-base { stroke-dashoffset: 0; opacity: 0.6; }
+  .hero-label { opacity: var(--tier, 0.7); transform: translate(-50%, -50%) scale(1); }
+  .hero-central { opacity: 1; }
+  .hero-cta { opacity: 1; transform: none; }
+}
+
 ::selection { background: var(--accent); color: #ffffff; }
 
 :focus-visible {
