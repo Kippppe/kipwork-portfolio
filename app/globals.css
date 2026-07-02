@@ -10,12 +10,16 @@
   --accent: #6B5A48;
   --accent-hover: #5A4B3C;
   --ink-band: #2A2620; /* 写真オーバーレイ帯 */
+  --gold: #B8935A; /* ヒーロー収束の光・点火グロー（暖色金・白/ネオン禁止） */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1); /* 深い減速＝高級リビール */
+  --ease-vacuum: cubic-bezier(0.7, 0, 0.84, 0); /* ease-IN＝吸い込みの加速 */
 
   /* Adobe Fonts(kit cay7yaf) — 正確な family 名は Task 2 で kit 読込後に確定し差替える */
   --font-mincho: "source-han-serif-japanese", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --font-shizuka: var(--font-mincho); /* Task 2 で TOT-雫花の family に差替え */
   --font-gothic: "source-han-sans-japanese", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  /* --font-fraunces は next/font が <html> 上で定義（layout.tsx）。ここでは宣言しない。 */
 }
 
 @theme inline {
@@ -76,11 +80,11 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 
-/* コネクタ：ベース（リビール） */
+/* フィラメント：ベース（Beat3 で見出し背後から外周へ細く描かれる有機的な細線） */
 .hero-base {
   fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.1;
+  stroke: var(--accent);
+  stroke-width: 0.75;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 1 1;
@@ -88,63 +92,65 @@ body {
   opacity: 0;
 }
 .is-playing .hero-base {
-  animation: heroReveal 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+  animation: heroFilament 0.42s var(--ease-out) var(--rd, 1.16s) both;
 }
 
-/* コネクタ：パルス（ウォルナットのコメット＋ソフトブルーム） */
+/* 内向きの光（Beat4：ラベル→中心へ逆走する金のコメット） */
 .hero-pulse {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.7;
+  stroke: var(--gold);
+  stroke-width: 1.6;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 0.12 0.88;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 0.14 0.86;
+  stroke-dashoffset: 0;
   opacity: 0;
 }
-/* コネクタ：ソフトブルーム（コメット下の太く淡いウォルナット帯＝SVGフィルタ不使用でglowを表現） */
+/* 内向きの光の下の太く淡い金帯＝glow（SVGフィルタ不使用） */
 .hero-bloom {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--gold);
   stroke-width: 5;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 0.16 0.84;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 0.18 0.82;
+  stroke-dashoffset: 0;
   opacity: 0;
 }
 .is-playing .hero-pulse {
-  animation: heroComet 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+  animation: heroLight 0.46s var(--ease-out) var(--cd, 1.66s) both;
 }
 .is-playing .hero-bloom {
-  animation: heroBloom 0.56s cubic-bezier(0.45, 0, 0.55, 1) var(--cd, 0s) both;
+  animation: heroBloomIn 0.46s var(--ease-out) var(--cd, 1.66s) both;
 }
 
-@keyframes heroReveal {
+@keyframes heroFilament {
   0% { stroke-dashoffset: 1; opacity: 0; }
-  12% { opacity: 0.6; }
-  100% { stroke-dashoffset: 0; opacity: 0.6; }
+  30% { opacity: 0.16; }
+  100% { stroke-dashoffset: 0; opacity: 0.16; }
 }
-@keyframes heroComet {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  13% { opacity: 0.92; }
-  65% { opacity: 0.92; }
-  100% { stroke-dashoffset: -0.12; opacity: 0; }
+/* dashoffset 0→-0.95＝逆走（path は label→center 起点なので光は中心へ向かう） */
+@keyframes heroLight {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  16% { opacity: 0.92; }
+  80% { opacity: 0.92; }
+  100% { stroke-dashoffset: -0.95; opacity: 0; }
 }
-@keyframes heroBloom {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  13% { opacity: 0.16; }
-  65% { opacity: 0.16; }
-  100% { stroke-dashoffset: -0.16; opacity: 0; }
+@keyframes heroBloomIn {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  16% { opacity: 0.14; }
+  80% { opacity: 0.14; }
+  100% { stroke-dashoffset: -0.95; opacity: 0; }
 }
 
-/* アニメ中のみレイヤー昇格（will-change リーク回避：done で .is-playing が外れ自動解放） */
+/* アニメ中のみレイヤー昇格（will-change リーク回避：done で .is-playing/.is-gathering が外れ自動解放） */
 .is-playing .hero-base,
 .is-playing .hero-pulse,
 .is-playing .hero-bloom { will-change: stroke-dashoffset, opacity; }
-.is-playing .hero-label,
 .is-playing .hero-cta,
-.is-playing .hero-central { will-change: transform, opacity; }
+.is-playing .hero-central,
+.is-playing .hero-brand { will-change: transform, opacity, filter; }
+.is-gathering .hero-label { will-change: transform, opacity; }
 
 /* ラベル層（多言語・グリッドセル中央・ミュート色） */
 .hero-labels { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
@@ -152,7 +158,7 @@ body {
   position: absolute;
   transform: translate(-50%, -50%) scale(1);
   font-family: var(--font-gothic);
-  font-size: clamp(9px, 0.8vw, 11.5px);
+  font-size: clamp(11px, 1vw, 14px); /* 「他言語の語」として一瞬読める閾値（拡大） */
   line-height: 1;
   color: var(--muted);
   letter-spacing: 0.01em;
@@ -160,22 +166,36 @@ body {
   text-align: center;
   overflow: hidden;
   text-overflow: clip;
-  max-width: 7vw; /* 列ピッチ(100/13≈7.7vw)未満＝言語に依らず重ならない保証 */
+  max-width: 9vw;
   opacity: 0;
 }
+/* Beat3：静かに出現する文脈フィールド（点灯なし＝落ち着き）。 */
 .is-playing .hero-label {
-  animation: heroLabel 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--ld, 0s) both;
+  animation: heroLabelIn 0.34s var(--ease-soft) var(--ld, 1.4s) both;
 }
-@keyframes heroLabel {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); text-shadow: none; }
-  45% { text-shadow: 0 0 7px rgba(107, 90, 72, 0.42); }
-  100% { opacity: var(--tier, 0.7); transform: translate(-50%, -50%) scale(1); text-shadow: none; }
+@keyframes heroLabelIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  100% { opacity: var(--tier, 0.32); transform: translate(-50%, -50%) scale(1); }
+}
+/* Beat4：内向き光が点り、その後ラベルが中心へ吸われ消費される（中心手前で消える＝山積み防止）。
+   .is-gathering は .is-playing より後・同特異性＝こちらが勝つ（光通過→吸い込みへ切替）。 */
+.is-gathering .hero-label {
+  animation: heroGather 0.28s var(--ease-vacuum) var(--sd, 0.3s) both;
+}
+@keyframes heroGather {
+  0% { opacity: var(--tier, 0.32); transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  12% { opacity: 0.85; } /* 光が通過する瞬間の点火 */
+  68% { opacity: 0; } /* 中心の手前で消費（literal中心に積まない） */
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(calc(var(--dx, 0) * 1vw), calc(var(--dy, 0) * 1vh)) scale(0.6);
+  }
 }
 @media (max-width: 680px) {
-  .hero-label { max-width: 16vw; font-size: clamp(8px, 2.4vw, 11px); }
+  .hero-label { max-width: 18vw; font-size: clamp(10px, 2.6vw, 13px); }
 }
 
-/* 中央キーフレーズ（恒久・KO内中央） */
+/* 中央キーフレーズ（Beat1 出現 → Beat2 点火 → Beat4 充電 → Beat5 吸収崩壊。恒久ではない） */
 .hero-central {
   position: absolute;
   left: 50%;
@@ -184,10 +204,7 @@ body {
   z-index: 30;
   text-align: center;
   width: min(54vw, 680px);
-  opacity: 0;
-}
-.is-playing .hero-central {
-  animation: heroHead 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  opacity: 1; /* 行が個別にフェードイン。崩壊時にコンテナ opacity で一括退場 */
 }
 .hero-central .hero-line1,
 .hero-central .hero-line2 {
@@ -196,17 +213,81 @@ body {
   line-height: 1.32;
   letter-spacing: 0.02em;
   font-size: clamp(26px, 4.2vw, 56px);
+  opacity: 0;
 }
 .hero-central .hero-line1 { color: var(--foreground); }
 .hero-central .hero-line2 { color: var(--accent); }
-@keyframes heroHead {
-  0% { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); }
-  100% { opacity: 1; transform: translate(-50%, -50%); }
+/* Beat1：2行が160ms差で浮上（点火820ms前に静止＝各440ms） */
+.is-playing .hero-line1 { animation: heroLineIn 0.44s var(--ease-soft) 0.2s both; }
+.is-playing .hero-line2 { animation: heroLineIn 0.44s var(--ease-soft) 0.36s both; }
+@keyframes heroLineIn {
+  0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+/* Beat2 点火（金グロー）＋ Beat4 充電（光が集まる）＝1本／ Beat5 崩壊＝forwardsで後勝ち（backward fill衝突回避） */
+.is-playing .hero-central {
+  animation:
+    heroHeadGlow 1.69s ease 0.95s both,
+    heroHeadOut 0.2s var(--ease-vacuum) 2.44s forwards;
+}
+@keyframes heroHeadGlow {
+  0% { text-shadow: 0 0 0 rgba(184, 147, 90, 0); transform: translate(-50%, -50%) scale(1); }
+  12% { text-shadow: 0 0 18px rgba(184, 147, 90, 0.55); } /* ~1.15s 点火ピーク */
+  26% { text-shadow: 0 0 6px rgba(184, 147, 90, 0.3); transform: translate(-50%, -50%) scale(1); } /* ~1.39s 落ち着き */
+  88% { text-shadow: 0 0 24px rgba(184, 147, 90, 0.6); transform: translate(-50%, -50%) scale(1.03); } /* ~2.44s 充電ピーク */
+  100% { text-shadow: 0 0 26px rgba(184, 147, 90, 0.6); transform: translate(-50%, -50%) scale(1.03); }
+}
+@keyframes heroHeadOut {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); filter: blur(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.97); filter: blur(8px); }
 }
 @media (max-width: 560px) {
   .hero-central { width: min(86vw, 360px); }
   .hero-central .hero-line1,
   .hero-central .hero-line2 { font-size: clamp(18px, 5.6vw, 26px); }
+}
+
+/* ブランド・リビール（Beat6：収束の終着点・恒久）。SSRに opacity:0 実寸＝CLS回避。 */
+.hero-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  z-index: 31;
+  text-align: center;
+  width: min(80vw, 720px);
+  opacity: 0;
+  filter: blur(6px);
+}
+.hero-brand-mark {
+  display: block;
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(44px, 8vw, 104px);
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  color: var(--accent);
+}
+.hero-brand-tag {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-gothic);
+  font-size: clamp(12px, 1.3vw, 15px);
+  letter-spacing: 0.08em;
+  color: var(--foreground);
+  opacity: 0.55;
+}
+.is-playing .hero-brand {
+  animation: heroBrand 0.48s var(--ease-soft) 2.7s both;
+}
+@keyframes heroBrand {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); filter: blur(6px); }
+  60% { filter: blur(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+@media (max-width: 560px) {
+  .hero-brand { width: min(90vw, 380px); }
+  .hero-brand-mark { font-size: clamp(40px, 13vw, 64px); }
 }
 
 /* CTA（シャープ角・最終で出現） */
@@ -237,10 +318,10 @@ body {
 .hero-cta--secondary { background: var(--surface); border: 1px solid var(--line-strong); color: var(--foreground); }
 .hero-cta--secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
 .is-playing .hero-cta {
-  animation: heroCta 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--cta-d, 2.3s) both;
+  animation: heroCta 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--cta-d, 3.18s) both;
 }
 @keyframes heroCta {
-  0% { opacity: 0; transform: translateY(8px); }
+  0% { opacity: 0; transform: translateY(10px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 560px) {
@@ -266,37 +347,46 @@ body {
 }
 .hero-skip:hover { color: var(--foreground); }
 
-/* 最終静止（done）— rAF 非依存で全要素を最終状態にピン留め（背景タブ停止・reduced・再訪・スキップの保険）。 */
-.hero-done .hero-base { stroke-dashoffset: 0 !important; opacity: 0.6 !important; animation: none !important; }
+/* 最終静止（done）＝ブランド＋CTA をピン留め。装飾は全消（旧グリッドは出さない）。rAF非依存・
+   背景タブ停止/reduced/再訪/スキップの保険。 */
+.hero-done .hero-base,
 .hero-done .hero-pulse,
 .hero-done .hero-bloom { display: none !important; }
-.hero-done .hero-label {
-  opacity: var(--tier, 0.7) !important;
+.hero-done .hero-label,
+.hero-done .hero-central { opacity: 0 !important; animation: none !important; }
+.hero-done .hero-brand {
+  opacity: 1 !important;
   transform: translate(-50%, -50%) scale(1) !important;
-  text-shadow: none !important;
+  filter: none !important;
   animation: none !important;
 }
-.hero-done .hero-central { opacity: 1 !important; transform: translate(-50%, -50%) !important; animation: none !important; }
 .hero-done .hero-cta { opacity: 1 !important; transform: translateY(0) !important; animation: none !important; }
 .hero-done .hero-skip { display: none; }
 
-/* reduced-motion：アニメさせず最終状態（パルスは隠す）。 */
+/* reduced-motion：アニメさせず即・ブランド静止状態（旧グリッドは出さない）。 */
 @media (prefers-reduced-motion: reduce) {
+  .hero-base,
   .hero-pulse,
   .hero-bloom { display: none !important; }
-  .hero-base { stroke-dashoffset: 0 !important; opacity: 0.6 !important; animation: none !important; }
-  .hero-label { opacity: var(--tier, 0.7) !important; transform: translate(-50%, -50%) scale(1) !important; animation: none !important; }
-  .hero-central { opacity: 1 !important; animation: none !important; }
+  .hero-label,
+  .hero-central { opacity: 0 !important; animation: none !important; }
+  .hero-brand {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    filter: none !important;
+    animation: none !important;
+  }
   .hero-cta { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
 
-/* JS 無効：最終状態を表示（パルス非表示）。 */
+/* JS 無効：即・ブランド静止状態。!important 無しで base を上書き（この @media は base より後・同特異性＝勝つ）。 */
 @media (scripting: none) {
+  .hero-base,
   .hero-pulse,
-  .hero-bloom { display: none !important; }
-  .hero-base { stroke-dashoffset: 0; opacity: 0.6; }
-  .hero-label { opacity: var(--tier, 0.7); transform: translate(-50%, -50%) scale(1); }
-  .hero-central { opacity: 1; }
+  .hero-bloom { display: none; }
+  .hero-label,
+  .hero-central { opacity: 0; }
+  .hero-brand { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; }
   .hero-cta { opacity: 1; transform: none; }
 }
 

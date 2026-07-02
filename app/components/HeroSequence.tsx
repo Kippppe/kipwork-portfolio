@@ -10,7 +10,7 @@ import {
   type CSSProperties,
 } from "react";
 import { lockScroll, unlockScroll } from "../lib/lenisBus";
-import { CENTRAL_LINES, NETWORK_LABELS, CTAS, type HeroLabel } from "./heroContent";
+import { CENTRAL_LINES, NETWORK_LABELS, CTAS, BRAND, type HeroLabel, type HeroConcept } from "./heroContent";
 
 /**
  * ヒーロー v4 — 「Walnut PCB Convergence」。
@@ -32,10 +32,17 @@ type GridCfg = {
   rows: number;
   koCols: [number, number]; // 除外する列レンジ（含む）
   koRows: [number, number]; // 除外する行レンジ（含む）
+  keep: number; // 実際にラベルを置くセル数（中心に近い順に採用）— ノイズ抑制
   ko: KO;
 };
 
-function makeCfg(cols: number, rows: number, kc: [number, number], kr: [number, number]): GridCfg {
+function makeCfg(
+  cols: number,
+  rows: number,
+  kc: [number, number],
+  kr: [number, number],
+  keep: number,
+): GridCfg {
   const colPitch = 1000 / cols;
   const rowPitch = 1000 / rows;
   return {
@@ -43,6 +50,7 @@ function makeCfg(cols: number, rows: number, kc: [number, number], kr: [number, 
     rows,
     koCols: kc,
     koRows: kr,
+    keep,
     ko: {
       x0: q(kc[0] * colPitch),
       x1: q((kc[1] + 1) * colPitch),
@@ -52,16 +60,18 @@ function makeCfg(cols: number, rows: number, kc: [number, number], kr: [number, 
   };
 }
 
-// デスクトップ：13×10＝130セル − 中央バンド(列3-9 × 行3-6＝7×4)＝102ラベル。
-// KO は viewport 中央(50%)対称＝見出しを正確に中央、その直下に CTA 用の無ラベル帯を確保。
-const DESKTOP_CFG = makeCfg(13, 10, [3, 9], [3, 6]);
-// モバイル：6×10＝60セル − 中央バンド(全6列 × 行3-7)＝30ラベル（上下に配置）。
-// 横幅の狭い実機では見出しが横に広いため、KO を全幅・縦長にして見出し＋積みCTAの無ラベル帯を確保。
-const MOBILE_CFG = makeCfg(6, 10, [0, 5], [3, 7]);
+// デスクトップ：13×10 格子のうち、中央KO を除く 102 セルから「中心に近い 40」だけにラベルを置く。
+// 102はノイズ、40は「多言語が見出しの周りに集う」ハロー。収束で中心へ吸われ消費される。
+const DESKTOP_CFG = makeCfg(13, 10, [3, 9], [3, 6], 40);
+// モバイル：6×10 格子・全幅KO。30セルから中心に近い 20 だけ採用（active cfg から決定的に間引き）。
+const MOBILE_CFG = makeCfg(6, 10, [0, 5], [3, 7], 20);
 
-const DONE_MS = 2800;
-const WATCHDOG_MS = 4200; // DONE + 余裕 1400ms（遅い端末のタイマードリフト保険）
-const TIERS = [0.55, 0.68, 0.8];
+// ── v5「Gather & Arrival」タイムライン（ms・全ビート整合済み）─────────────
+const GATHER_MS = 1660; // Beat4 開始＝.is-gathering 付与（吸い込み）
+const UNLOCK_MS = 3180; // Beat7 開始＝スクロール解除（ブランドは出現済み）
+const DONE_MS = 3600; // 最終静止へピン留め（ブランド＋CTA）
+const WATCHDOG_MS = 4900; // DONE + 余裕（遅い端末のタイマードリフト保険）
+const TIERS = [0.26, 0.32, 0.4]; // 安静フィールドの淡い3階調（文脈であってイベントではない）
 
 // ── 決定的擬似乱数（tier・ラベル割当のみ。座標文字列には一切入れない）─────
 function mulberry32(seed: number) {
@@ -118,104 +128,109 @@ function buildPath(pts: Pt[]): string {
 
 type HeroNode = {
   key: number;
-  cx: number;
-  cy: number;
-  d: string;
+  cx: number; // ラベル中心 X（0..1000）
+  cy: number; // ラベル中心 Y（0..1000）
+  d: string; // ラベル→中心(500,500) の直線フィラメント（KOクリップで内側は描かれず＝見出しに吸収）
   tier: number;
-  cd: number; // connector delay (s)
-  ld: number; // label delay (s)
+  dx: number; // 吸い込み：中心(50%)への横デルタ（vw）
+  dy: number; // 吸い込み：中心(50%)への縦デルタ（vh）
+  rd: number; // Beat3 フィラメント描画 遅延 s（内周先）
+  cd: number; // Beat4 内向き光 遅延 s（外周先）
+  ld: number; // Beat3 ラベル出現 遅延 s
+  sd: number; // Beat4 吸い込み 遅延 s（.is-gathering 起点・外周先）
   text: string;
   lang: string;
 };
 
-const CH = 30; // バスレーン channel
-const GAP = 16; // ラベル手前の余白
-const INSET = 12; // KO 角からのドック内寄せ
-
 function buildNodes(labels: HeroLabel[], cfg: GridCfg): HeroNode[] {
-  const { cols, rows, ko, koCols, koRows } = cfg;
+  const { cols, rows, ko, koCols, koRows, keep } = cfg;
   const colPitch = 1000 / cols;
   const rowPitch = 1000 / rows;
   const centerC = (cols - 1) / 2;
   const centerR = (rows - 1) / 2;
-  const halfW = (ko.x1 - ko.x0) / 2;
-  const halfH = (ko.y1 - ko.y0) / 2;
 
-  type Cell = {
-    c: number;
-    r: number;
-    cx: number;
-    cy: number;
-    side: "L" | "R" | "T" | "B";
-    ring: number;
-    dock: Pt;
-    rank: number;
+  // 中央KO からの正規化距離 g（0=見出し直近, ~0.83=画面端）。
+  const gFor = (cx: number, cy: number): number => {
+    const gx =
+      cx < ko.x0 ? (ko.x0 - cx) / (ko.x0 || 1) : cx > ko.x1 ? (cx - ko.x1) / (1000 - ko.x1 || 1) : 0;
+    const gy =
+      cy < ko.y0 ? (ko.y0 - cy) / (ko.y0 || 1) : cy > ko.y1 ? (cy - ko.y1) / (1000 - ko.y1 || 1) : 0;
+    return Math.max(gx, gy);
   };
 
+  type Cell = { cx: number; cy: number; ring: number; g: number };
   const cells: Cell[] = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       if (c >= koCols[0] && c <= koCols[1] && r >= koRows[0] && r <= koRows[1]) continue;
       const cx = q((c + 0.5) * colPitch);
       const cy = q((r + 0.5) * rowPitch);
-      const dx = cx - 500;
-      const dy = cy - 500;
-      let side: Cell["side"];
-      if (Math.abs(dx) / halfW >= Math.abs(dy) / halfH) side = dx < 0 ? "L" : "R";
-      else side = dy < 0 ? "T" : "B";
       const ring = Math.max(Math.abs(c - centerC), Math.abs(r - centerR));
-      cells.push({ c, r, cx, cy, side, ring, dock: { x: 0, y: 0 }, rank: 0 });
+      cells.push({ cx, cy, ring, g: gFor(cx, cy) });
     }
   }
 
-  // 各辺：順位ソート → ドックポート均等割当（辺内の交差ゼロ）
-  (["L", "R", "T", "B"] as const).forEach((sd) => {
-    const list = cells.filter((x) => x.side === sd);
-    list.sort((a, b) => (sd === "L" || sd === "R" ? a.cy - b.cy : a.cx - b.cx));
-    const n = list.length;
-    list.forEach((cell, k) => {
-      const t = (k + 1) / (n + 1);
-      const lerpY = q(ko.y0 + INSET + (ko.y1 - INSET - (ko.y0 + INSET)) * t);
-      const lerpX = q(ko.x0 + INSET + (ko.x1 - INSET - (ko.x0 + INSET)) * t);
-      if (sd === "L") cell.dock = { x: ko.x0, y: lerpY };
-      else if (sd === "R") cell.dock = { x: ko.x1, y: lerpY };
-      else if (sd === "T") cell.dock = { x: lerpX, y: ko.y0 };
-      else cell.dock = { x: lerpX, y: ko.y1 };
-      cell.rank = k;
-    });
-  });
+  // 中心に近い順（g 昇順）に keep 個だけ採用＝見出しを囲む静かなハロー。残りは捨てる（ノイズ抑制）。
+  // 同 g のタイブレークは決定的に（cy→cx）して SSR/CSR を一致させる。
+  cells.sort((a, b) => a.g - b.g || a.cy - b.cy || a.cx - b.cx);
+  const kept = cells.slice(0, Math.min(keep, cells.length));
 
-  const minRing = cells.reduce((m, c) => Math.min(m, c.ring), Infinity);
-  const order = shuffledOrder(cells.length, 0x1234abcd);
+  // 採用セルでの ring レンジ（遅延正規化用）。
+  const minRing = kept.reduce((m, c) => Math.min(m, c.ring), Infinity);
+  const maxRing = kept.reduce((m, c) => Math.max(m, c.ring), -Infinity);
+  const ringSpan = Math.max(1e-6, maxRing - minRing);
   const tierRng = mulberry32(0x9e3779b9);
 
-  return cells.map((cell, i) => {
-    const { cx, cy, side, dock, ring, rank } = cell;
-    let pts: Pt[];
-    if (side === "L") {
-      const mid = q(dock.x - CH);
-      pts = [dock, { x: mid, y: dock.y }, { x: mid, y: cy }, { x: cx + GAP, y: cy }];
-    } else if (side === "R") {
-      const mid = q(dock.x + CH);
-      pts = [dock, { x: mid, y: dock.y }, { x: mid, y: cy }, { x: cx - GAP, y: cy }];
-    } else if (side === "T") {
-      const mid = q(dock.y - CH);
-      pts = [dock, { x: dock.x, y: mid }, { x: cx, y: mid }, { x: cx, y: cy + GAP }];
-    } else {
-      const mid = q(dock.y + CH);
-      pts = [dock, { x: dock.x, y: mid }, { x: cx, y: mid }, { x: cx, y: cy - GAP }];
-    }
-    const cdMs = 480 + (ring - minRing) * 150 + (rank % 6) * 14;
+  // ── 3義をゾーン配置（concept は決定的SSRのため保持。視覚的特徴量としては使わない）──
+  //   内周 visit（きてくれる）→ 中間 connect（つながる）→ 外周 reach（届く）。
+  const pools: Record<HeroConcept, HeroLabel[]> = {
+    reach: labels.filter((l) => l.concept === "reach"),
+    connect: labels.filter((l) => l.concept === "connect"),
+    visit: labels.filter((l) => l.concept === "visit"),
+  };
+  // 日本語アンカー（届く/つながる/きてくれる）は各ゾーンに必ず1つ出す＝順序の先頭に固定。
+  const orderAnchorFirst = (pool: HeroLabel[], seed: number): number[] => {
+    const anchor = pool.findIndex((l) => l.lang.startsWith("ja"));
+    const rest = shuffledOrder(Math.max(1, pool.length), seed).filter((idx) => idx !== anchor);
+    return anchor >= 0 ? [anchor, ...rest] : rest;
+  };
+  const poolOrder: Record<HeroConcept, number[]> = {
+    reach: orderAnchorFirst(pools.reach, 0xa11ce),
+    connect: orderAnchorFirst(pools.connect, 0xb0b1e),
+    visit: orderAnchorFirst(pools.visit, 0xc0ffee),
+  };
+  const poolCtr: Record<HeroConcept, number> = { reach: 0, connect: 0, visit: 0 };
+  const conceptFor = (g: number): HeroConcept => (g < 0.34 ? "visit" : g < 0.67 ? "connect" : "reach");
+  const pickLabel = (g: number): HeroLabel => {
+    const concept = conceptFor(g);
+    const pool = pools[concept];
+    if (!pool.length) return labels[poolCtr[concept]++ % labels.length]; // フォールバック（concept欠落時）
+    return pool[poolOrder[concept][poolCtr[concept]++ % poolOrder[concept].length] % pool.length];
+  };
+
+  return kept.map((cell, i) => {
+    const { cx, cy, ring, g } = cell;
+    // ラベル→中心(500,500) の直線フィラメント。KO クリップで内側は描かれず「見出しに吸収」される。
+    const d = buildPath([
+      { x: cx, y: cy },
+      { x: 500, y: 500 },
+    ]);
+    const ringNorm = (ring - minRing) / ringSpan; // 0=内周, 1=外周
+    const rd = 1.16 + ringNorm * 0.3; // Beat3 描画（内周先）
     const tr = tierRng();
-    const lbl = labels[order[i] % labels.length];
+    const lbl = pickLabel(g);
     return {
       key: i,
       cx,
       cy,
-      d: buildPath(pts),
+      d,
       tier: TIERS[tr < 0.34 ? 0 : tr < 0.67 ? 1 : 2],
-      cd: q(cdMs / 1000),
-      ld: q((cdMs + 470) / 1000),
+      dx: q(50 - cx / 10), // 中心(50%vw)への横デルタ
+      dy: q(50 - cy / 10), // 中心(50%vh)への縦デルタ
+      rd: q(rd),
+      cd: q(1.66 + (1 - ringNorm) * 0.15), // Beat4 内向き光（外周先・~150ms窓で中心同時到達）
+      ld: q(rd + 0.26), // Beat3 ラベル出現（フィラメント先端到達に同期）
+      sd: q(0.14 + (1 - ringNorm) * 0.36), // Beat4 吸い込み（.is-gathering 起点・外周先・280ms/各）
       text: lbl.text,
       lang: lbl.lang,
     };
@@ -224,6 +239,7 @@ function buildNodes(labels: HeroLabel[], cfg: GridCfg): HeroNode[] {
 
 export default function HeroSequence() {
   const [playing, setPlaying] = useState(false);
+  const [gathering, setGathering] = useState(false); // Beat4：吸い込み窓のみ（ラベルの will-change スコープ）
   const [done, setDone] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const firstCtaRef = useRef<HTMLAnchorElement | null>(null);
@@ -263,6 +279,7 @@ export default function HeroSequence() {
       finished = true;
       setDone(true);
       setPlaying(false);
+      setGathering(false);
       unlockScroll();
       try {
         sessionStorage.setItem("heroSeen", "1");
@@ -274,6 +291,8 @@ export default function HeroSequence() {
 
     lockScroll();
     timers.push(window.setTimeout(() => setPlaying(true), 0)); // 次tickでカスケード開始
+    timers.push(window.setTimeout(() => setGathering(true), GATHER_MS)); // Beat4：吸い込み開始
+    timers.push(window.setTimeout(() => unlockScroll(), UNLOCK_MS)); // Beat7：ブランド出現済み・操作解放
     timers.push(window.setTimeout(finish, DONE_MS));
     timers.push(window.setTimeout(finish, WATCHDOG_MS)); // 背景タブ stall の保険
     const onVis = () => {
@@ -302,7 +321,7 @@ export default function HeroSequence() {
       id="top"
       className={`hero-net relative -mt-14 min-h-[100svh] overflow-hidden bg-background text-foreground${
         playing ? " is-playing" : ""
-      }${done ? " hero-done" : ""}`}
+      }${gathering ? " is-gathering" : ""}${done ? " hero-done" : ""}`}
     >
       {/* 検索・スクリーンリーダー向けの実見出し（LCP）。装飾レイヤーは aria-hidden。 */}
       <h1 className="sr-only">
@@ -329,10 +348,10 @@ export default function HeroSequence() {
               className="hero-base"
               d={n.d}
               pathLength={1}
-              style={{ ["--cd" as string]: `${n.cd}s` } as CSSProperties}
+              style={{ ["--rd" as string]: `${n.rd}s` } as CSSProperties}
             />
           ))}
-          {/* ソフトブルーム＝コメット下の太く淡いウォルナット帯（GPU描画・SVGフィルタ不使用） */}
+          {/* ソフトブルーム＝内向き光の下の太く淡い金帯（GPU描画・SVGフィルタ不使用） */}
           {!done &&
             nodes.map((n) => (
               <path
@@ -368,6 +387,9 @@ export default function HeroSequence() {
                 left: `${q(n.cx / 10)}%`,
                 top: `${q(n.cy / 10)}%`,
                 ["--ld" as string]: `${n.ld}s`,
+                ["--sd" as string]: `${n.sd}s`,
+                ["--dx" as string]: n.dx,
+                ["--dy" as string]: n.dy,
                 ["--tier" as string]: n.tier,
               } as CSSProperties
             }
@@ -377,13 +399,19 @@ export default function HeroSequence() {
         ))}
       </div>
 
-      {/* 中央キーフレーズ（恒久） */}
+      {/* 中央キーフレーズ（Beat1 出現 → Beat5 で吸収・崩壊。恒久ではない） */}
       <div className="hero-central" aria-hidden>
         <span className="hero-line1 font-mincho">{CENTRAL_LINES[0]}</span>
         <span className="hero-line2 font-mincho">{CENTRAL_LINES[1]}</span>
       </div>
 
-      {/* CTA（シャープ角・最終で出現） */}
+      {/* ブランド・リビール（Beat6 出現＝収束の終着点・恒久）。SSRに opacity:0 実寸でレンダ＝CLS回避。 */}
+      <div className="hero-brand" aria-hidden>
+        <span className="hero-brand-mark">{BRAND.mark}</span>
+        <span className="hero-brand-tag">{BRAND.tagline}</span>
+      </div>
+
+      {/* CTA（シャープ角・Beat7 最終で出現） */}
       <div className="hero-cta-row">
         {CTAS.map((c, i) => (
           <a
@@ -391,7 +419,7 @@ export default function HeroSequence() {
             href={c.href}
             ref={i === 0 ? firstCtaRef : undefined}
             className={`hero-cta ${c.primary ? "hero-cta--primary" : "hero-cta--secondary"}`}
-            style={{ ["--cta-d" as string]: `${2.3 + i * 0.08}s` } as CSSProperties}
+            style={{ ["--cta-d" as string]: `${3.18 + i * 0.09}s` } as CSSProperties}
           >
             <span className="block text-left leading-snug">
               {c.title[0]}
