@@ -1,0 +1,484 @@
+<title>KIPWORK — Hero Animation Prototype</title>
+<style>
+  :root{
+    --ivory:#F3EEE4;
+    --ivory-deep:#EBE3D3;
+    --espresso:#3B2D1E;
+    --gold-brown:#6B573C;
+    --mocha:#5C4A33;
+    --taupe:#C9BEA8;
+    --word:#A99B82;
+    --gold:#E4B876;
+    --gold-hi:#FFF4DC;
+    --serif-ja:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Songti SC",serif;
+    --serif-lat:"Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ivory);
+    color:var(--espresso);
+    font-family:var(--sans);
+    overflow:hidden;
+  }
+  .stage{
+    position:fixed;inset:0;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 120% at 50% 46%, var(--ivory) 40%, var(--ivory-deep) 100%);
+  }
+  /* Optional Higgsfield light plate slot (drop MP4 here later) */
+  .plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:.0;mix-blend-mode:multiply;pointer-events:none}
+  /* Grain + vignette */
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(59,45,30,.10) 100%);}
+
+  /* Central warm core glow */
+  .core{position:absolute;left:50%;top:47%;width:70vmin;height:70vmin;
+    transform:translate(-50%,-50%) scale(.7);
+    background:radial-gradient(circle at 50% 50%,
+      rgba(255,244,220,.95) 0%, rgba(232,201,139,.55) 22%, rgba(232,201,139,.18) 42%, transparent 66%);
+    filter:blur(6px);opacity:0;pointer-events:none;}
+
+  /* Wires (SVG) */
+  .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .wire{fill:none;stroke:var(--taupe);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .wire-glow{fill:none;stroke:url(#goldgrad);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+    opacity:0;filter:drop-shadow(0 0 6px rgba(232,201,139,.9))}
+  .node{fill:var(--gold-brown);opacity:0;transform-box:fill-box;transform-origin:center}
+
+  /* Word labels */
+  .words{position:absolute;inset:0;pointer-events:none}
+  .word{position:absolute;white-space:nowrap;font-size:clamp(.72rem,1.5vw,1.05rem);
+    letter-spacing:.02em;color:var(--word);opacity:0;transform-origin:center;
+    text-shadow:0 0 0 transparent}
+  .word .lead{display:block;font-size:.68em;letter-spacing:.14em;text-transform:uppercase;
+    color:#BEB29A;margin-bottom:.15em;opacity:.8}
+
+  /* Headline */
+  .headline{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
+    text-align:center;font-family:var(--serif-ja);font-weight:600;
+    line-height:1.18;letter-spacing:.02em;z-index:3;will-change:transform,filter,opacity}
+  .headline .l1{font-size:clamp(2.1rem,6.6vw,5.4rem);color:var(--espresso);display:block}
+  .headline .l2{font-size:clamp(2.1rem,6.6vw,5.4rem);color:var(--gold-brown);display:block;margin-top:.08em}
+  .headline .ch{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+
+  /* KIPWORK logo lockup */
+  .logo{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) scale(.7);
+    z-index:4;opacity:0;filter:blur(8px);text-align:center;pointer-events:none}
+  .logo .mark{position:relative;display:inline-block;overflow:hidden;
+    font-family:var(--serif-lat);font-weight:700;
+    font-size:clamp(2.6rem,9vw,7rem);letter-spacing:.16em;
+    color:var(--espresso);padding-left:.16em}
+  .logo .shine{position:absolute;top:0;left:-40%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,244,220,.85),transparent);
+    transform:skewX(-18deg);opacity:0}
+  .logo .tag{margin-top:1.1em;font-family:var(--sans);font-size:clamp(.7rem,1.4vw,.9rem);
+    letter-spacing:.34em;text-transform:uppercase;color:var(--gold-brown);opacity:.0}
+
+  /* Header */
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:6;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.4rem clamp(1.2rem,4vw,3rem);opacity:0;transform:translateY(-8px)}
+  .topbar .brand{font-family:var(--serif-lat);font-weight:700;letter-spacing:.14em;
+    font-size:1.05rem;color:var(--espresso)}
+  .topbar nav{display:flex;gap:clamp(1rem,2.4vw,2.2rem)}
+  .topbar nav a{font-size:.82rem;letter-spacing:.08em;color:var(--gold-brown);
+    text-decoration:none;opacity:.85}
+  .topbar nav a:hover{opacity:1}
+  @media(max-width:640px){.topbar nav{display:none}}
+
+  /* Decision cards / unlock */
+  .cards{position:absolute;left:50%;bottom:clamp(3.2rem,10vh,7rem);
+    transform:translateX(-50%);z-index:5;
+    display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;width:min(92vw,720px)}
+  .card{flex:1 1 260px;min-width:240px;border-radius:2px;padding:1.05rem 1.2rem;
+    opacity:0;transform:translateY(18px);cursor:pointer;
+    transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,45,30,.14)}
+  .card.filled{background:var(--mocha);color:var(--ivory)}
+  .card.outline{background:transparent;color:var(--espresso);border:1px solid rgba(59,45,30,.35)}
+  .card .t{font-family:var(--serif-ja);font-size:1.02rem;font-weight:600;line-height:1.5}
+  .card .s{margin-top:.7rem;font-size:.76rem;letter-spacing:.02em;opacity:.82}
+  .card.filled .s{color:#E9DFCB}
+
+  /* Scroll hint */
+  .hint{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);
+    z-index:5;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-brown);
+    opacity:0}
+  .hint .bar{width:1px;height:26px;background:rgba(107,87,60,.3);overflow:hidden;position:relative}
+  .hint .bar::after{content:"";position:absolute;top:-100%;left:0;width:1px;height:100%;
+    background:var(--gold-brown);animation:drop 1.8s var(--e-out,cubic-bezier(.16,1,.3,1)) infinite}
+  @keyframes drop{0%{top:-100%}60%{top:100%}100%{top:100%}}
+
+  /* Replay */
+  .replay{position:absolute;top:1.1rem;right:1.1rem;z-index:9;
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+    background:rgba(59,45,30,.06);border:1px solid rgba(59,45,30,.2);color:var(--espresso);
+    padding:.5rem .9rem;border-radius:999px;cursor:pointer;opacity:.55;transition:opacity .2s}
+  .replay:hover{opacity:1}
+  .replay:focus-visible{outline:2px solid var(--gold-brown);outline-offset:2px}
+
+  /* Dust motes */
+  .mote{position:absolute;width:3px;height:3px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,201,139,.9),transparent 70%);opacity:0}
+
+  @media (prefers-reduced-motion: reduce){
+    .hint .bar::after{animation:none}
+  }
+</style>
+
+<div class="stage" id="stage">
+  <video class="plate" id="plate" autoplay muted loop playsinline></video>
+  <div class="core" id="core"></div>
+
+  <svg class="wires" id="wires" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFF4DC"/>
+        <stop offset="100%" stop-color="#E4B876"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="words" id="words" aria-hidden="true"></div>
+
+  <div class="headline" id="headline" aria-label="届けたい人に、届く。世界中から、選ばれる。">
+    <span class="l1" data-line></span>
+    <span class="l2" data-line></span>
+  </div>
+
+  <div class="logo" id="logo" role="img" aria-label="KIPWORK">
+    <span class="mark">KIPWORK<span class="shine" id="shine"></span></span>
+    <div class="tag" id="logotag">届けたい人に、届く。</div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">KIP</div>
+    <nav>
+      <a href="#">About</a><a href="#">Work</a><a href="#">Experience</a><a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="cards" id="cards">
+    <div class="card filled">
+      <div class="t">海外のお客様に<br>来てほしい</div>
+      <div class="s">多言語 × 地図対策 × 現場理解 →</div>
+    </div>
+    <div class="card outline">
+      <div class="t">求人に<br>応募が来ない</div>
+      <div class="s">刺さる求人票 × 即時自動返信 →</div>
+    </div>
+  </div>
+
+  <div class="hint" id="hint"><span>scroll</span><span class="bar"></span></div>
+
+  <button class="replay" id="replay" aria-label="Replay animation">↻ Replay</button>
+</div>
+
+<script>
+(function(){
+  var T = 16000; // master timeline (ms)
+  var EXPO = "cubic-bezier(.16,1,.3,1)";
+  var BACK = "cubic-bezier(.34,1.56,.64,1)";
+  var INFAST = "cubic-bezier(.5,0,.75,0)";
+
+  var HEAD = ["届けたい人に、届く。","世界中から、選ばれる。"];
+
+  // Multilingual "reach the right people" — the promise, in many tongues.
+  var WORDS = [
+    {lead:"EN", t:"Reach the right",   fx:.10, fy:.15},
+    {lead:"FR", t:"Les bons",          fx:.235,fy:.31},
+    {lead:"KO", t:"알맞은 사람",         fx:.095,fy:.47},
+    {lead:"RU", t:"Нужным людям",      fx:.10, fy:.69},
+    {lead:"ES", t:"A quien",           fx:.215,fy:.84},
+    {lead:"DE", t:"Die Rechten",       fx:.37, fy:.135},
+    {lead:"JA", t:"選ばれる",           fx:.505,fy:.085},
+    {lead:"TR", t:"Doğru insana",      fx:.645,fy:.135},
+    {lead:"VI", t:"Đúng người",        fx:.80, fy:.16},
+    {lead:"TH", t:"คนที่ใช่",           fx:.905,fy:.32},
+    {lead:"ZH", t:"触达对的人",         fx:.905,fy:.50},
+    {lead:"AR", t:"الأصلح",            fx:.905,fy:.69},
+    {lead:"PT", t:"Aos certos",        fx:.79, fy:.845},
+    {lead:"HI", t:"सही लोगों",          fx:.625,fy:.875},
+    {lead:"NO", t:"Nå de rette",       fx:.455,fy:.865},
+    {lead:"TL", t:"Tamang tao",        fx:.29, fy:.70}
+  ];
+
+  var stage=document.getElementById('stage');
+  var svg=document.getElementById('wires');
+  var wordsLayer=document.getElementById('words');
+  var core=document.getElementById('core');
+  var headline=document.getElementById('headline');
+  var logo=document.getElementById('logo');
+  var shine=document.getElementById('shine');
+  var logotag=document.getElementById('logotag');
+  var topbar=document.getElementById('topbar');
+  var cards=document.querySelectorAll('.card');
+  var hint=document.getElementById('hint');
+  var replay=document.getElementById('replay');
+  var SVGNS="http://www.w3.org/2000/svg";
+
+  var built=[];      // per-word DOM refs
+  var motes=[];
+  var anims=[];      // active Animation objects
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Build headline chars ----
+  function buildHeadline(){
+    var lines=headline.querySelectorAll('[data-line]');
+    lines.forEach(function(el,li){
+      el.textContent='';
+      var chars=Array.from(HEAD[li]);
+      chars.forEach(function(c){
+        var s=document.createElement('span');
+        s.className='ch';
+        s.textContent=c;
+        el.appendChild(s);
+      });
+    });
+  }
+
+  // ---- Layout wires + words ----
+  function layout(){
+    var W=stage.clientWidth, H=stage.clientHeight;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    // clear
+    while(svg.lastChild && svg.lastChild.tagName!=='defs') svg.removeChild(svg.lastChild);
+    wordsLayer.innerHTML='';
+    built=[];
+    var cx=W*0.5, cy=H*0.47;
+
+    WORDS.forEach(function(w,i){
+      var nx=W*w.fx, ny=H*w.fy;
+      var d, dRev;
+      if(i%2===0){ // horizontal-first
+        d='M '+cx+' '+cy+' L '+nx+' '+cy+' L '+nx+' '+ny;
+        dRev='M '+nx+' '+ny+' L '+nx+' '+cy+' L '+cx+' '+cy;
+      }else{       // vertical-first
+        d='M '+cx+' '+cy+' L '+cx+' '+ny+' L '+nx+' '+ny;
+        dRev='M '+nx+' '+ny+' L '+cx+' '+ny+' L '+cx+' '+cy;
+      }
+      var base=document.createElementNS(SVGNS,'path');
+      base.setAttribute('class','wire'); base.setAttribute('d',d);
+      var glow=document.createElementNS(SVGNS,'path');
+      glow.setAttribute('class','wire-glow'); glow.setAttribute('d',dRev);
+      var node=document.createElementNS(SVGNS,'circle');
+      node.setAttribute('class','node'); node.setAttribute('cx',nx); node.setAttribute('cy',ny); node.setAttribute('r','3.2');
+      svg.appendChild(base); svg.appendChild(glow); svg.appendChild(node);
+
+      var L=base.getTotalLength();
+      base.style.strokeDasharray=L; base.style.strokeDashoffset=L;
+      glow.style.strokeDasharray=L; glow.style.strokeDashoffset=L;
+
+      // word element
+      var wd=document.createElement('div');
+      wd.className='word';
+      var lead=document.createElement('span'); lead.className='lead'; lead.textContent=w.lead;
+      var txt=document.createElement('span'); txt.textContent=w.t;
+      wd.appendChild(lead); wd.appendChild(txt);
+      wordsLayer.appendChild(wd);
+      // position: at node, nudged outward from centre
+      var dirx=nx>=cx?1:-1, diry=ny>=cy?1:-1;
+      var offx=dirx*14, offy=diry*16;
+      wd.style.left=(nx+offx)+'px';
+      wd.style.top=(ny+offy)+'px';
+      var tx = nx>=cx? '0' : '-100%';
+      wd.style.transform='translate('+tx+',-50%)';
+      wd.dataset.tx=tx;
+
+      built.push({base:base,glow:glow,node:node,word:wd,L:L});
+    });
+  }
+
+  function buildMotes(){
+    motes.forEach(function(m){m.remove();});
+    motes=[];
+    if(reduce) return;
+    var W=stage.clientWidth,H=stage.clientHeight;
+    for(var i=0;i<16;i++){
+      var m=document.createElement('div'); m.className='mote';
+      m.style.left=(Math.round((i*53+29)%100)/100*W)+'px';
+      m.style.top=(Math.round((i*37+13)%100)/100*H)+'px';
+      stage.appendChild(m); motes.push(m);
+    }
+  }
+
+  // ---- Timeline ----
+  function clearAnims(){ anims.forEach(function(a){try{a.cancel();}catch(e){}}); anims=[]; }
+  function A(el,kf,opt){ var a=el.animate(kf,opt); anims.push(a); return a; }
+  function run(){
+    clearAnims();
+    // BEAT 0 — stage breathe-in
+    A(stage,[{filter:'brightness(.94)'},{filter:'brightness(1)'}],{duration:900,easing:EXPO,fill:'both'});
+
+    // BEAT 1 — headline chars reveal (0.8s→3.5s)
+    var chars=headline.querySelectorAll('.ch');
+    chars.forEach(function(c,i){
+      A(c,[
+        {opacity:0,filter:'blur(10px)',transform:'translateY(.26em)'},
+        {opacity:1,filter:'blur(0)',transform:'translateY(0)'}
+      ],{duration:760,delay:800+i*88,easing:EXPO,fill:'both'});
+    });
+
+    // headline container: brighten (beat4) then collapse into point (beat5)
+    A(headline,[
+      {offset:0,opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'none'},
+      {offset:.50,opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'none'},
+      {offset:.60,filter:'drop-shadow(0 0 16px rgba(232,201,139,.45))'},
+      {offset:.72,transform:'translate(-50%,-50%) scale(1.03)',filter:'drop-shadow(0 0 34px rgba(255,244,220,.8))'},
+      {offset:.80,transform:'translate(-50%,-50%) scale(1.06)'},
+      {offset:.835,opacity:1,transform:'translate(-50%,-50%) scale(.32)',filter:'blur(3px) drop-shadow(0 0 42px #fff4dc)'},
+      {offset:.865,opacity:0,transform:'translate(-50%,-50%) scale(.12)',filter:'blur(7px)'},
+      {offset:1,opacity:0,transform:'translate(-50%,-50%) scale(.12)'}
+    ],{duration:T,easing:'ease-in-out',fill:'both'});
+
+    // BEAT 2 — lines shoot out + words burst in (3.5s→7s)
+    built.forEach(function(b,i){
+      var ld=3500+i*130;
+      A(b.base,[{strokeDashoffset:b.L},{strokeDashoffset:0}],
+        {duration:720,delay:ld,easing:EXPO,fill:'both'});
+      // node + word appear as the line finishes
+      var wd=ld+470;
+      A(b.node,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)'}],
+        {duration:420,delay:wd,easing:BACK,fill:'both'});
+      var tx=b.word.dataset.tx;
+      A(b.word,[
+        {opacity:0,transform:'translate('+tx+',-50%) scale(.6)'},
+        {opacity:1,transform:'translate('+tx+',-50%) scale(1)'}
+      ],{duration:560,delay:wd,easing:BACK,fill:'both'});
+
+      // BEAT 3 — node pulse once (~7s)
+      A(b.node,[
+        {offset:0,transform:'scale(1)',fill:'#6B573C'},
+        {offset:.5,transform:'scale(1.7)',fill:'#E4B876'},
+        {offset:1,transform:'scale(1)',fill:'#6B573C'}
+      ],{duration:900,delay:7000+i*20,easing:'ease-in-out',fill:'both'});
+
+      // BEAT 4 — light returns along the wire to centre (9s→10.2s)
+      A(b.glow,[
+        {offset:0,strokeDashoffset:b.L,opacity:0},
+        {offset:.12,opacity:1},
+        {offset:.82,strokeDashoffset:0,opacity:1},
+        {offset:1,strokeDashoffset:0,opacity:0}
+      ],{duration:1250,delay:9000+i*60,easing:INFAST,fill:'both'});
+
+      // words + base + node drain/fade out as light leaves (11.4s→12.6s)
+      A(b.word,[{opacity:1},{opacity:0}],{duration:900,delay:9000+i*60+300,easing:'ease-out',fill:'both'});
+      A(b.base,[{opacity:.9},{opacity:0}],{duration:1000,delay:11500,easing:'ease-out',fill:'both'});
+      A(b.node,[{opacity:1},{opacity:0}],{duration:800,delay:11500,easing:'ease-out',fill:'both'});
+    });
+
+    // Core glow across the whole arc
+    A(core,[
+      {offset:0,   opacity:0,   transform:'translate(-50%,-50%) scale(.7)'},
+      {offset:.06, opacity:.12},
+      {offset:.22, opacity:.18},
+      {offset:.44, opacity:.22},
+      {offset:.56, opacity:.30,transform:'translate(-50%,-50%) scale(.85)'},
+      {offset:.66, opacity:.55},
+      {offset:.74, opacity:.85,transform:'translate(-50%,-50%) scale(1.0)'},
+      {offset:.80, opacity:1,  transform:'translate(-50%,-50%) scale(1.18)'},
+      {offset:.835,opacity:1,  transform:'translate(-50%,-50%) scale(.3)'},
+      {offset:.865,opacity:.95,transform:'translate(-50%,-50%) scale(1.7)'},
+      {offset:.90, opacity:0,  transform:'translate(-50%,-50%) scale(2.2)'},
+      {offset:1,   opacity:0,  transform:'translate(-50%,-50%) scale(2.2)'}
+    ],{duration:T,easing:'ease-in-out',fill:'both'});
+
+    // BEAT 5 — KIPWORK logo resolves (12.4s→14.4s ≈ offset .85→.90)
+    A(logo,[
+      {offset:0,   opacity:0,transform:'translate(-50%,-50%) scale(.7)',filter:'blur(10px)'},
+      {offset:.85, opacity:0,transform:'translate(-50%,-50%) scale(.7)',filter:'blur(10px)'},
+      {offset:.905,opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'blur(0)'},
+      {offset:1,   opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'blur(0)'}
+    ],{duration:T,easing:BACK,fill:'both'});
+    A(shine,[
+      {offset:0,opacity:0,left:'-40%'},
+      {offset:.905,opacity:0,left:'-40%'},
+      {offset:.93,opacity:1},
+      {offset:.985,opacity:0,left:'120%'},
+      {offset:1,opacity:0,left:'120%'}
+    ],{duration:T,easing:'ease-out',fill:'both'});
+    A(logotag,[
+      {offset:0,opacity:0,transform:'translateY(6px)'},
+      {offset:.93,opacity:0,transform:'translateY(6px)'},
+      {offset:.98,opacity:.9,transform:'translateY(0)'},
+      {offset:1,opacity:.9}
+    ],{duration:T,easing:EXPO,fill:'both'});
+
+    // BEAT 6 — unlock: header + cards + hint (14.5s→16s)
+    A(topbar,[
+      {opacity:0,transform:'translateY(-8px)'},
+      {opacity:1,transform:'translateY(0)'}
+    ],{duration:700,delay:14500,easing:EXPO,fill:'both'});
+    cards.forEach(function(c,i){
+      A(c,[
+        {opacity:0,transform:'translateY(18px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ],{duration:720,delay:14650+i*150,easing:EXPO,fill:'both'});
+    });
+    A(hint,[{opacity:0},{opacity:.9}],{duration:800,delay:15300,easing:'ease-out',fill:'both'});
+
+    // dust motes drift (ambient, non-blocking)
+    motes.forEach(function(m,i){
+      A(m,[
+        {opacity:0,transform:'translate(0,0)'},
+        {opacity:.7,offset:.2},
+        {opacity:.7,offset:.8},
+        {opacity:0,transform:'translate('+((i%2?12:-12))+'px,-26px)'}
+      ],{duration:6000+i*220,delay:1000+i*90,iterations:Infinity,easing:'ease-in-out'});
+    });
+  }
+
+  function setFinal(){
+    clearAnims();
+    core.style.opacity='0';
+    headline.style.opacity='0';
+    built.forEach(function(b){b.base.style.opacity='0';b.glow.style.opacity='0';b.node.style.opacity='0';b.word.style.opacity='0';});
+    logo.style.opacity='1'; logo.style.filter='none';
+    logo.style.transform='translate(-50%,-50%) scale(1)';
+    logotag.style.opacity='.9'; logotag.style.transform='translateY(0)';
+    topbar.style.opacity='1'; topbar.style.transform='translateY(0)';
+    cards.forEach(function(c){c.style.opacity='1';c.style.transform='translateY(0)';});
+    hint.style.opacity='.9';
+  }
+
+  function start(){
+    buildHeadline();
+    layout();
+    buildMotes();
+    if(reduce){ setFinal(); }
+    else { run(); }
+  }
+
+  replay.addEventListener('click',function(){
+    reduce=false; // explicit user request to watch
+    // reset inline final styles
+    [core,headline,logo,logotag,topbar,hint].forEach(function(el){
+      el.style.opacity='';el.style.transform='';el.style.filter='';
+    });
+    cards.forEach(function(c){c.style.opacity='';c.style.transform='';});
+    start();
+  });
+
+  var rz;
+  window.addEventListener('resize',function(){
+    clearTimeout(rz);
+    rz=setTimeout(function(){
+      [core,headline,logo,logotag,topbar,hint].forEach(function(el){
+        el.style.opacity='';el.style.transform='';el.style.filter='';
+      });
+      cards.forEach(function(c){c.style.opacity='';c.style.transform='';});
+      start();
+    },250);
+  });
+
+  start();
+})();
+</script>
