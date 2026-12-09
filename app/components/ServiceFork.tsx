@@ -1,5 +1,6 @@
-import { fork, logo } from "../lib/content";
+import { fork } from "../lib/content";
 import FadeIn from "./FadeIn";
+import Wordmark from "./Wordmark";
 
 const items = [
   { ...fork.inbound, n: "01" },
@@ -15,9 +16,7 @@ export default function ServiceFork() {
       <div className="mx-auto max-w-5xl">
         {/* ブランドの一撃 */}
         <FadeIn>
-          <p className="text-center font-shizuka leading-none tracking-tight text-foreground text-[clamp(2.6rem,10vw,5.5rem)]">
-            {logo.wordmark}
-          </p>
+          <Wordmark className="mx-auto text-foreground" width="min(72vw, 460px)" />
           <p className="mt-5 text-center text-[13px] sm:text-[15px] text-muted">
             浅草の「現場を知るWeb屋」。あなたのお困りごとは、どちらですか？
           </p>
@@ -31,18 +30,18 @@ export default function ServiceFork() {
                 href={it.href}
                 className="group flex h-full min-h-[210px] cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface px-7 py-9 text-left transition-colors duration-200 hover:border-accent hover:bg-accent"
               >
-                <span className="text-[12px] tracking-[0.2em] text-accent transition-colors group-hover:text-white/75">
+                <span className="text-[12px] tracking-[0.2em] text-accent transition-colors group-hover:text-paper-raised/75">
                   {it.n}
                 </span>
                 <span className="mt-6 block">
-                  <span className="block font-mincho leading-snug text-foreground transition-colors group-hover:text-white text-[clamp(1.4rem,4.5vw,2rem)]">
+                  <span className="block font-mincho leading-snug text-foreground transition-colors group-hover:text-paper-raised text-[clamp(1.4rem,4.5vw,2rem)]">
                     {it.title}
                   </span>
-                  <span className="mt-3 block text-[13px] text-muted transition-colors group-hover:text-white/85">
+                  <span className="mt-3 block text-[13px] text-muted transition-colors group-hover:text-paper-raised/85">
                     — {it.sub} —
                   </span>
                 </span>
-                <span className="mt-7 inline-flex items-center gap-2 text-[14px] text-accent transition-colors group-hover:text-white">
+                <span className="mt-7 inline-flex items-center gap-2 text-[14px] text-accent transition-colors group-hover:text-paper-raised">
                   {it.cta}
                   <span aria-hidden>→</span>
                 </span>

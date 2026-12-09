@@ -19,6 +19,7 @@ import {
   type HeroLabel,
   type HeroStream,
 } from "./heroContent";
+import Wordmark from "./Wordmark";
 
 /**
  * ヒーロー v6 — 「Two Arrivals」。
@@ -458,7 +459,7 @@ export default function HeroSequence() {
 
       {/* ブランド・リビール（Beat6 出現＝収束の終着点・恒久）。SSRに opacity:0 実寸でレンダ＝CLS回避。 */}
       <div className="hero-brand" aria-hidden>
-        <span className="hero-brand-mark">{BRAND.mark}</span>
+        <Wordmark className="hero-brand-mark" />
         <span className="hero-brand-tag">{BRAND.tagline}</span>
       </div>
 

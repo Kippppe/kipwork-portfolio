@@ -20,6 +20,11 @@ export default function Footer() {
             </li>
           ))}
           <li>
+            <a href="/work" className="transition-colors hover:text-[color:var(--foreground)]">
+              実績
+            </a>
+          </li>
+          <li>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="transition-colors hover:text-[color:var(--foreground)]"

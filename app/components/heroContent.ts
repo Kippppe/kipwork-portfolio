@@ -64,11 +64,11 @@ export const NETWORK_LABELS: HeroLabel[] = [
 
 /**
  * Beat6 で中央に結実するブランド・リビール（収束の終着点）。
- * mark＝Fraunces ワードマーク（明朝でLatinを出すと拡大本文に見えるため専用ディスプレイ書体）。
  * tagline＝中立コピー（CTAが inbound/recruiting に二分するためブランドは特定事業に寄せない）。
  */
 export const BRAND = {
-  mark: "Kipwork",
+  // ワードマークは Wordmark コンポーネント（ロゴのトレースSVG）が描くため、
+  // ここに文字列は持たない。docs/brand-wordmark.md 参照。
   tagline: "現場を知る人がつくるWeb。",
 } as const;
 

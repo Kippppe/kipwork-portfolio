@@ -6,11 +6,13 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAGE_BG = "#FCFBF8";
-const INK = "#1F1F1F";
-const WALNUT = "#6B5A48";
-const MUTED = "#6B6B6B";
-const LINE = "#E9E6E2";
+// ロゴ由来のブランド2色＋その明度段階（app/globals.css の :root と同じ値）。
+const PAGE_BG = "#EDDEC5"; // 紙
+const SURFACE = "#F6EFE1"; // 1段明るい紙
+const INK = "#2E2219";     // 墨
+const WALNUT = "#6B4A2A";  // ブランドブラウン
+const MUTED = "#6E5D48";
+const LINE = "#C8B392";
 
 export default function OpengraphImage() {
   const host = SITE_URL.replace(/^https?:\/\//, "");
@@ -41,7 +43,7 @@ export default function OpengraphImage() {
               height: 64,
               borderRadius: 9999,
               border: `1px solid ${LINE}`,
-              backgroundColor: "#FFFFFF",
+              backgroundColor: SURFACE,
               fontSize: 32,
               fontWeight: 700,
               color: WALNUT,
@@ -94,7 +96,7 @@ export default function OpengraphImage() {
                   padding: "10px 20px",
                   borderRadius: 9999,
                   border: `1px solid ${LINE}`,
-                  backgroundColor: "#FFFFFF",
+                  backgroundColor: SURFACE,
                   fontSize: 22,
                   color: MUTED,
                 }}

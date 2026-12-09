@@ -11,10 +11,11 @@ export const brand = {
   role: "現場を知る Web コンサル｜浅草・インバウンド/採用のWeb支援",
 };
 
+// ワードマーク本体は public/brand/kipwork-wordmark.svg（= Wordmark コンポーネント）。
+// ここに残すのはその下に添えるディスクリプタのみ。詳細は docs/brand-wordmark.md。
 export const logo = {
-  wordmark: "Kip Work",            // 源ノ明朝
   descriptor: "WEB GROWTH STUDIO — ASAKUSA", // 極小ゴシック・トラッキング大
-  mark: "Kip",                     // TOT-雫花明朝にじみ（ファビコン/フッター用）
+  descriptorShort: "ASAKUSA",      // モバイル用（フル表記だと3行に折り返してヘッダーが崩れる）
 };
 
 // SNS / 外部リンク（差し替えてください）
@@ -25,12 +26,13 @@ export const social = {
   linkedin: "", // 空ならフッターから自動で除外
 };
 
+// グローバルナビ。モバイル1行に収まる3項目まで（最後の1つはCTA扱い）。
+// 実績は /work（独立ページ）に移したため、ナビからは外し About のボタンから辿る。
+// ルート絶対 + フラグメント（/#id）にしているので、/work など下層からも機能する。
 export const nav = [
-  { href: "#inbound", label: "海外集客" },
-  { href: "#recruiting", label: "求人・採用支援" },
-  { href: "#proof", label: "実績" },
-  { href: "#about", label: "私について" },
-  { href: "#connect", label: "相談する" },
+  { href: "/#inbound", label: "海外集客" },
+  { href: "/#about", label: "私について" },
+  { href: "/#connect", label: "相談する" },
 ];
 
 // HERO ─ サービス主役ポジション。現場を知るWebコンサルとして2事業を共通の一言で提示。
@@ -54,7 +56,7 @@ export const hero = {
     "現場を知るWeb屋です。浅草から、お店の海外集客と、会社の求人・採用を、現場の言葉でお手伝いします。",
   proof: ["5言語対応", "検索評価 100点", "全ページ 表示の誤り0"], // ヘアラインのインライン列・専門語を出さない
   primaryCta: { label: "無料で相談する", href: "#connect" },
-  secondaryCta: { label: "実績を見る", href: "#proof" },
+  secondaryCta: { label: "実績を見る", href: "/work" },
   // 実在のホテルサイト画面（大きく）
   heroShot: { src: "/work/otherspace.png", url: "otherspacehotel.com/en", alt: "OTHER SPACE Hotel 浅草の英語版サイト画面" },
 };
@@ -211,9 +213,10 @@ export const experience = {
     {
       period: "2025 — 現在",
       role: "Web / SEO / オペレーション",
-      org: "OTHER SPACE Asakusa",
+      // Top（経歴）では取引先名を出さない方針。実名・実物は /work（実績ページ）に集約。
+      org: "浅草のホテル（92室規模）",
       summary:
-        "OTHER SPACE Hotel Asakusa の自社サイトの制作・運用、検索と地図での集客、フロント実務。多言語化と地図の整備で、海外のお客様の導線をつくりました。",
+        "自社サイトの制作・運用、検索と地図での集客、フロント実務。多言語化と地図の整備で、海外のお客様の導線をつくりました。",
       tags: ["多言語サイト制作", "検索・地図対策", "フロント実務"],
     },
   ],

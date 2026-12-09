@@ -1,0 +1,59 @@
+# ブランド・ワードマーク（kipwork）
+
+## 正本
+
+| もの | 置き場所 |
+|---|---|
+| ロゴ原画（決定版・ラスタ） | `design-system/kipwork/logo/kipwork-logo-master.webp` |
+| ワードマーク SVG（サイトが使う本体） | `public/brand/kipwork-wordmark.svg` — `fill="currentColor"` |
+| 同・墨固定 / ブラウン固定 | `kipwork-wordmark-ink.svg` (`#2E2219`) / `kipwork-wordmark-mono.svg` (`#6B4A2A`) |
+| ファビコン | `app/icon.svg` — ワードマークの `k` を紙地の角丸正方形に載せたもの |
+| 配色トークン | `app/globals.css` の `:root`（仕様は `design-system/kipwork/MASTER.md`） |
+
+原画はポスター版で、同じ語を5段階に歪ませた5行が入っている。**サイトで使うのは最上段（歪みのない素の字形）だけ**。
+
+## サイト側の使い方
+
+`app/components/Wordmark.tsx` が唯一の入口。
+
+```tsx
+<Wordmark className="text-foreground" width="clamp(78px, 8vw, 104px)" />
+```
+
+- 実体は `.wordmark`（`app/globals.css`）が SVG を **CSS `mask`** で抜いた面。塗りは `currentColor` なので `text-*` でそのまま色が変わる。
+- inline SVG にしないのは、パスが約 20KB あり Nav とヒーローで HTML に二重に乗るため。mask なら 1 リクエスト＋キャッシュで済む。
+- 高さは `.wordmark` の `aspect-ratio: 1000 / 257.77` が決める。**SVG を再生成して viewBox が変わったら、この比も必ず合わせること。**
+- mask 非対応時は面が消えるだけなので、コンポーネントは読み上げ用の隠しテキストを必ず同梱している。
+
+使用箇所：ナビのロックアップ（`Nav.tsx`）、ヒーローのブランド・リビール（`HeroSequence.tsx` の `.hero-brand-mark`）、`ServiceFork.tsx`。
+
+## 再生成
+
+potrace は使わない（依存を増やさないため）。トレーサは Pillow だけで動く自前実装。
+
+```bash
+python3 scripts/trace-wordmark.py design-system/kipwork/logo/kipwork-logo-master.webp /tmp/kipwork.svg
+```
+
+処理の流れ：ガウシアンぼかし＋2値化 → 連結成分ラベリング → 最上段のグリフだけ残す → Moore 近傍で輪郭追跡 → 移動平均で紙目のギザつきを除去 → RDP で間引き → Catmull-Rom を3次ベジェに変換 → `fill-rule="evenodd"` の単一パスに出力。
+
+主なパラメータ（スクリプト冒頭の定数）：
+
+| 定数 | 値 | 効き方 |
+|---|---|---|
+| `CROP` | `(0, 50, 1600, 470)` | 原画の最上段を囲む矩形 |
+| `ROW1_MAX_TOP` | `350` | これより下から始まる成分は2段目とみなし捨てる |
+| `SMOOTH_WIN` / `SMOOTH_PASSES` | `7` / `2` | 大きくすると滑らかだが角が丸まる |
+| `RDP_EPS` | `0.7` | 大きくするとノード数が減り、形が痩せる |
+
+現行の出力：リング 10（グリフ8＋`p`/`o` のカウンター2）、ノード 575、約 20KB（gzip 約 8.3KB）。
+
+### 精度の確認
+
+スクリプトは `<出力名>_mask.png` にトレース元の2値マスクも書き出す。これと出力SVGのラスタライズ結果を重ねて不一致ピクセルを数えると、現行設定で **インク面積の約 1.35%**（ほぼ輪郭1px分の差）。設定を変えたらこの値が悪化していないか見ること。
+
+## やらないこと
+
+- ワードマークを**フォントで組み直さない**。以前はヒーローで Fraunces を使っていたが、ロゴとは別の字形になるため廃止した。Latin のディスプレイ書体はもう読み込んでいない。
+- 原画の5段階の歪み版は、サイトでは使わない。
+- 原画にある紙のざらつき（グレイン）はパスに焼き込まない。質感が要るなら背景側で別レイヤとして足す。

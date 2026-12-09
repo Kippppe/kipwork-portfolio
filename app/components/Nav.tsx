@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { logo, nav } from "../lib/content";
+import Wordmark from "./Wordmark";
 
 /**
  * グローバルナビ。
@@ -39,17 +40,17 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
         className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6"
       >
         {/* Logo lockup */}
-        <a href="#top" className="flex flex-col leading-none cursor-pointer">
-          <span className="font-shizuka text-[17px] tracking-[0.05em] text-foreground transition-colors">
-            {logo.wordmark}
-          </span>
-          <span className="text-[8px] tracking-[0.3em] mt-0.5 text-muted transition-colors">
-            {logo.descriptor}
+        <a href="/" aria-label="kipwork — ホームへ" className="flex flex-col leading-none cursor-pointer">
+          {/* 幅は可変。固定 104px だと 320px 幅でナビCTAがはみ出す（旧テキスト版は約72px幅だった）。 */}
+          <Wordmark className="text-foreground" width="clamp(78px, 8vw, 104px)" />
+          <span className="mt-0.5 whitespace-nowrap text-[8px] tracking-[0.3em] text-muted transition-colors">
+            <span className="sm:hidden">{logo.descriptorShort}</span>
+            <span className="hidden sm:inline">{logo.descriptor}</span>
           </span>
         </a>
 
-        {/* Nav links */}
-        <ul className="flex items-center gap-1 flex-wrap justify-end">
+        {/* Nav links — 3項目。モバイルでも折り返さず1行に収める */}
+        <ul className="flex flex-nowrap items-center gap-1 sm:gap-2">
           {nav.map((item, i) => {
             const isLast = i === nav.length - 1;
             return (
@@ -57,14 +58,14 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
                 {isLast ? (
                   <a
                     href={item.href}
-                    className="text-[12px] rounded-[7px] px-2.5 py-1 border text-accent border-accent transition-colors cursor-pointer hover:text-foreground hover:border-foreground"
+                    className="whitespace-nowrap rounded-[7px] border border-accent px-2.5 py-1 text-[12px] text-accent transition-colors cursor-pointer hover:text-foreground hover:border-foreground"
                   >
                     {item.label}
                   </a>
                 ) : (
                   <a
                     href={item.href}
-                    className="text-[12px] px-2 py-1 text-muted transition-colors cursor-pointer hover:text-foreground"
+                    className="whitespace-nowrap px-1.5 py-1 text-[12px] text-muted transition-colors cursor-pointer hover:text-foreground sm:px-2"
                   >
                     {item.label}
                   </a>

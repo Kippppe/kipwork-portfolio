@@ -29,7 +29,7 @@ export default function Connect() {
           <div className="mt-10">
             <a
               href={connect.primaryCta.href}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors hover:bg-accent-hover active:scale-[0.98]"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-paper-raised transition-colors hover:bg-accent-hover active:scale-[0.98]"
             >
               {connect.primaryCta.label}
             </a>

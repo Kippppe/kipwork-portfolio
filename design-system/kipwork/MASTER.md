@@ -16,20 +16,33 @@
 
 ### Color Palette
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#18181B` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#3F3F46` | `--color-secondary` |
-| Accent/CTA | `#2563EB` | `--color-accent` |
-| Background | `#FAFAFA` | `--color-background` |
-| Foreground | `#09090B` | `--color-foreground` |
-| Muted | `#E8ECF0` | `--color-muted` |
-| Border | `#E4E4E7` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| Ring | `#18181B` | `--color-ring` |
+> **出自：ロゴ（kipwork ワードマーク／2026-12 決定版）。**
+> ロゴは「クリーム紙 × 焦茶の墨」のデュオトーンで、第3の色を持たない。
+> サイトの配色もこの2色から導く。実装の正本は `app/globals.css` の `:root`。
 
-**Color Notes:** Monochrome + blue accent
+| Role | Hex | CSS Variable | 役割 |
+|------|-----|--------------|------|
+| Paper（ロゴ地色） | `#EDDEC5` | `--paper` / `--background` | ページ基調 |
+| Paper Raised | `#F6EFE1` | `--paper-raised` / `--surface` | カード・面・反転文字 |
+| Paper Sunk | `#E2D2B4` | `--paper-sunk` | 帯・インセット |
+| Ink（ロゴ墨色） | `#2E2219` | `--ink` / `--foreground` | 本文・見出し |
+| Muted | `#6E5D48` | `--muted` | 補助文（紙上 4.77:1 / AA） |
+| Accent | `#6B4A2A` | `--accent` | CTA・リンク・強調（紙上 6.01:1 / AA） |
+| Accent Hover | `#4F3620` | `--accent-hover` | CTA ホバー |
+| Line | `#DCCBAE` | `--line` | ヘアライン |
+| Line Strong | `#C8B392` | `--line-strong` | 強いヘアライン・写真上キャプション |
+| Ink Band | `#241B13` | `--ink-band` | 写真オーバーレイ帯 |
+| Ember | `#C2662B` | `--ember` | 唯一の装飾色：ヒーロー収束の光のみ |
+
+### Wordmark
+
+ワードマークはフォントで組まず、ロゴ原画をトレースした SVG
+（`public/brand/kipwork-wordmark.svg`）を `Wordmark` コンポーネント経由で使う。
+再生成・パラメータ・使用箇所は `docs/brand-wordmark.md` を参照。
+
+**Color Notes:** デュオトーン（紙 × 墨）＋ 点火用の ember 1色。
+**禁止：** 純白 `#FFFFFF` / 純黒 `#000000` / 寒色（青・灰青）。紙地に浮いてブランドが割れる。
+面の明暗は「白を足す」のではなく **紙の明度段階（paper-sunk → paper → paper-raised）** で作る。
 
 ### Typography
 
@@ -73,8 +86,8 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #2563EB;
-  color: white;
+  background: var(--accent); /* #6B4A2A */
+  color: var(--paper-raised); /* #F6EFE1 — 純白は使わない */
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -90,8 +103,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #18181B;
-  border: 2px solid #18181B;
+  color: var(--foreground); /* #2E2219 */
+  border: 1px solid var(--line-strong); /* #C8B392 */
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -104,7 +117,7 @@
 
 ```css
 .card {
-  background: #FAFAFA;
+  background: var(--surface); /* #F6EFE1 */
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -123,16 +136,16 @@
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--line); /* #DCCBAE */
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
 .input:focus {
-  border-color: #18181B;
+  border-color: var(--accent); /* #6B4A2A */
   outline: none;
-  box-shadow: 0 0 0 3px #18181B20;
+  box-shadow: 0 0 0 3px rgba(107, 74, 42, 0.22);
 }
 ```
 

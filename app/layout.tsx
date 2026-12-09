@@ -1,17 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, brand } from "./lib/content";
 import LenisProvider from "./components/LenisProvider";
 
-// ブランド・ワードマーク（Kipwork）専用ディスプレイ書体。Beat6 のリビールでのみ使用。
-// self-host・display:swap で FOUT/CLS を最小化（クライマックスの字形が崩れない）。
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
+// ワードマークはロゴのトレースSVG（public/brand/kipwork-wordmark.svg）を
+// Wordmark コンポーネントが mask で描くため、Latin ディスプレイ書体は不要になった。
 
 const title = `${brand.name} — ${brand.role}`;
 const description =
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FCFBF8",
+  themeColor: "#EDDEC5",
 };
 
 export default function RootLayout({
@@ -49,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`h-full antialiased ${fraunces.variable}`}>
+    <html lang="ja" className="h-full antialiased">
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/cay7yaf.css" />
       </head>

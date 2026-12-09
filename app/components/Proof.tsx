@@ -140,7 +140,7 @@ function HreflangDiagram({ locales }: { locales: string[] }) {
           y={cy}
           dominantBaseline="central"
           textAnchor="middle"
-          fill="#ffffff"
+          fill="var(--paper-raised)"
           className="font-semibold"
           style={{ fontSize: "13px" }}
         >
@@ -412,7 +412,7 @@ export default function Proof() {
                   {roomPage && (
                     <figure className="overflow-hidden rounded-lg border border-[color:var(--line)]">
                       <div className="flex items-center gap-2 border-b border-[color:var(--line)] bg-[color:var(--background)] px-4 py-2.5">
-                        <span className="rounded-full bg-[color:var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-[color:var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-paper-raised">
                           主役
                         </span>
                         <span className="font-mono text-sm font-semibold text-[color:var(--foreground)]">

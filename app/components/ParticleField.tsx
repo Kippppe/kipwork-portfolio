@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  * - converge=true：全粒が画面中央へ吸引されながらフェード（フェーズ2の「吸い込み」）。
  * - prefers-reduced-motion：一切描画しない（空の透明 canvas）。
  *
- * Three.js / WebGL は使わない。朱(#d8472b)・生成り(#f3ede1)・灰(#9a8f7d)の3色のみ。
+ * Three.js / WebGL は使わない。ブランド3色のみ：ember(#C2662B)・紙(#F6EFE1)・墨薄め(#6E5D48)。
  */
 export default function ParticleField({ converge }: { converge: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -41,7 +41,7 @@ export default function ParticleField({ converge }: { converge: boolean }) {
     };
     setup();
 
-    const COLORS = ["#d8472b", "#f3ede1", "#9a8f7d"];
+    const COLORS = ["#C2662B", "#F6EFE1", "#6E5D48"];
     const COUNT = Math.min(220, Math.max(40, Math.floor((vw * vh) / 8000))); // 画面サイズで動的調整
     const cx = () => vw / 2;
     const cy = () => vh / 2;

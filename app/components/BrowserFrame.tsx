@@ -4,7 +4,7 @@ export default function BrowserFrame({
   src, alt, url, priority = false,
 }: { src: string; alt: string; url: string; priority?: boolean }) {
   return (
-    <figure className="overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_1px_2px_rgba(31,31,31,0.03),0_14px_34px_rgba(31,31,31,0.07)]">
+    <figure className="overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_1px_2px_rgba(46,34,25,0.05),0_14px_34px_rgba(46,34,25,0.10)]">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
         <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />
         <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />

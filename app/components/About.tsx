@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { about } from "../lib/content";
 import FadeIn from "./FadeIn";
 import Eyebrow from "./Eyebrow";
@@ -33,6 +34,16 @@ export default function About() {
               {about.trustLine}
             </p>
           </blockquote>
+        </FadeIn>
+
+        {/* 実績ページへの導線（実績はトップに置かず /work に独立） */}
+        <FadeIn delay={0.36}>
+          <Link
+            href="/work"
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-accent px-6 py-3 text-sm font-medium text-accent transition-colors hover:border-foreground hover:text-foreground"
+          >
+            これまでの仕事を見る <span aria-hidden>→</span>
+          </Link>
         </FadeIn>
 
         {/* skills — quiet hairline list */}

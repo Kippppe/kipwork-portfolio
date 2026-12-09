@@ -2,7 +2,6 @@ import Nav from "./components/Nav";
 import HeroSequence from "./components/HeroSequence";
 import TrackInbound from "./components/TrackInbound";
 import TrackRecruiting from "./components/TrackRecruiting";
-import Proof from "./components/Proof";
 import PhotoBand from "./components/PhotoBand";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -33,11 +32,10 @@ export default function Home() {
         <HeroSequence />
         <TrackInbound />
         <TrackRecruiting />
-        <Proof />
         <PhotoBand
           src="/interim/hotel-band.jpg"
           alt="浅草の街並み（東京スカイツリー）"
-          quote={"派手さより、丁寧さ。\n現場を知る人間が、つくります。"}
+          quote={"派手さより、丁寧さ。\n現場を知る人間が  つくります。"}
           caption="KIP FUJITA — ASAKUSA, TOKYO"
         />
         <About />
