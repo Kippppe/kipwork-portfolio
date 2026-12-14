@@ -14,7 +14,7 @@ export default function About() {
         </FadeIn>
 
         <FadeIn delay={0.08}>
-          <h2 className="font-mincho mt-0 max-w-2xl text-3xl leading-snug tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          <h2 className="font-mincho mt-0 max-w-2xl break-keep text-3xl leading-snug tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-4xl md:text-5xl">
             {about.title}
           </h2>
         </FadeIn>
