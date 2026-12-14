@@ -64,7 +64,8 @@ export const hero = {
 // ABOUT
 export const about = {
   eyebrow: "About",
-  title: "現場の困りごとと、ネットの仕組み。その両方が分かる人間です",
+  // \u200B は折り返してよい位置（見えない）。句読点以外ではここでだけ改行する。
+  title: "現場の困りごとと、ネットの仕組み。その両方が\u200B分かる人間です",
   // /public/me.jpg にファイルを置けば自動で表示される（未設定時はイニシャル「K」フォールバック）
   portrait: "/me.jpg",
   body: [

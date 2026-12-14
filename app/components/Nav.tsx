@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { logo, nav } from "../lib/content";
 import Wordmark from "./Wordmark";
@@ -13,6 +15,7 @@ import Wordmark from "./Wordmark";
  */
 export default function Nav({ overlay = false }: { overlay?: boolean }) {
   const [overHero, setOverHero] = useState(overlay);
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     if (!overlay) return;
@@ -27,6 +30,19 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
 
   const floating = overlay && overHero; // ヒーロー上＝透明バー（地に溶ける）
 
+  const logoLabel = "kipwork — ホームへ";
+  const logoClass = "flex flex-col leading-none cursor-pointer";
+  const lockup = (
+    <>
+      {/* 幅は可変。固定 104px だと 320px 幅でナビCTAがはみ出す（旧テキスト版は約72px幅だった）。 */}
+      <Wordmark className="text-foreground" width="clamp(78px, 8vw, 104px)" />
+      <span className="mt-0.5 whitespace-nowrap text-[8px] tracking-[0.3em] text-muted transition-colors">
+        <span className="sm:hidden">{logo.descriptorShort}</span>
+        <span className="hidden sm:inline">{logo.descriptor}</span>
+      </span>
+    </>
+  );
+
   return (
     <header
       className={`sticky top-0 z-50 w-full backdrop-blur transition-colors duration-300 ${
@@ -39,15 +55,17 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
         aria-label="グローバル"
         className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6"
       >
-        {/* Logo lockup */}
-        <a href="/" aria-label="kipwork — ホームへ" className="flex flex-col leading-none cursor-pointer">
-          {/* 幅は可変。固定 104px だと 320px 幅でナビCTAがはみ出す（旧テキスト版は約72px幅だった）。 */}
-          <Wordmark className="text-foreground" width="clamp(78px, 8vw, 104px)" />
-          <span className="mt-0.5 whitespace-nowrap text-[8px] tracking-[0.3em] text-muted transition-colors">
-            <span className="sm:hidden">{logo.descriptorShort}</span>
-            <span className="hidden sm:inline">{logo.descriptor}</span>
-          </span>
-        </a>
+        {/* Logo lockup — トップでは「先頭へ戻る」、他のページではトップへ移動。
+            トップを Link にすると何度押しても先頭に戻るとは限らないので素の <a>。 */}
+        {isHome ? (
+          <a href="#top" aria-label={logoLabel} className={logoClass}>
+            {lockup}
+          </a>
+        ) : (
+          <Link href="/" aria-label={logoLabel} className={logoClass}>
+            {lockup}
+          </Link>
+        )}
 
         {/* Nav links — 3項目。モバイルでも折り返さず1行に収める */}
         <ul className="flex flex-nowrap items-center gap-1 sm:gap-2">
