@@ -14,7 +14,7 @@ export default function Connect() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <h2 className="font-mincho text-[clamp(1.75rem,4vw,2.75rem)] font-medium leading-snug tracking-tight text-foreground">
+          <h2 className="font-mincho text-balance text-[clamp(1.6rem,4vw,2.5rem)] font-medium leading-snug tracking-tight text-foreground">
             {connect.title}
           </h2>
         </FadeIn>
@@ -47,8 +47,7 @@ export default function Connect() {
           </div>
 
           <div className="mt-6 space-y-2">
-            <p className="text-[12px] text-muted leading-6">{connect.scarcity}</p>
-            <p className="text-[12px] text-muted leading-6">{connect.pricePolicy}</p>
+            <p className="text-balance text-[13px] leading-6 text-muted">{connect.pricePolicy}</p>
           </div>
         </FadeIn>
       </div>

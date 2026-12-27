@@ -1,5 +1,5 @@
 import FadeIn from "./FadeIn";
-import { trackInbound } from "../lib/content";
+import { trackInbound } from "../lib/legacy-content";
 
 /**
  * トラック①：海外集客。

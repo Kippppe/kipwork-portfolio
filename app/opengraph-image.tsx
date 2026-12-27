@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_URL } from "./lib/content";
 
 export const alt =
-  "Kip Work — 浅草の現場から、海外集客の多言語サイトと求人・採用ページの改善をお手伝いします。";
+  "kipwork — その困りごと、一緒に片づけましょう！話した人が、そのままつくる。安くて、早い、なんでも屋。";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             K
           </div>
           <div style={{ display: "flex", fontSize: 26, color: MUTED, letterSpacing: 2 }}>
-            Kip Work
+            kipwork
           </div>
         </div>
 
@@ -67,28 +67,31 @@ export default function OpengraphImage() {
               marginBottom: 26,
             }}
           >
-            浅草 · 現場を知るWebの相談
+            ホームページ制作 · 業務の自動化
           </div>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 76,
+              fontSize: 70,
               fontWeight: 800,
               lineHeight: 1.06,
               letterSpacing: -1,
               color: INK,
             }}
           >
-            <div style={{ display: "flex" }}>海外集客と採用、</div>
-            <div style={{ display: "flex", color: WALNUT }}>現場から一緒に。</div>
+            <div style={{ display: "flex" }}>その困りごと、</div>
+            <div style={{ display: "flex", color: WALNUT }}>一緒に片づけましょう！</div>
+          </div>
+          <div style={{ display: "flex", fontSize: 30, marginTop: 24, color: INK }}>
+            話した人が、そのままつくる。安くて、早い、なんでも屋。
           </div>
         </div>
 
         {/* ── フッター: タグ + URL ── */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: 14 }}>
-            {["多言語サイト", "海外集客", "求人・採用支援", "浅草"].map((t) => (
+            {["ホームページ制作", "かざしてクチコミ", "帳簿の自動化"].map((t) => (
               <div
                 key={t}
                 style={{

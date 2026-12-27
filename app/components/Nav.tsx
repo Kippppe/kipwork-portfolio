@@ -53,7 +53,7 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
     >
       <nav
         aria-label="グローバル"
-        className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6"
+        className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6 max-[359px]:px-4"
       >
         {/* Logo lockup — トップでは「先頭へ戻る」、他のページではトップへ移動。
             トップを Link にすると何度押しても先頭に戻るとは限らないので素の <a>。 */}
@@ -68,7 +68,7 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
         )}
 
         {/* Nav links — 3項目。モバイルでも折り返さず1行に収める */}
-        <ul className="flex flex-nowrap items-center gap-1 sm:gap-2">
+        <ul className="flex flex-nowrap items-center gap-1 max-[359px]:gap-0 sm:gap-2">
           {nav.map((item, i) => {
             const isLast = i === nav.length - 1;
             return (
@@ -76,14 +76,14 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
                 {isLast ? (
                   <a
                     href={item.href}
-                    className="whitespace-nowrap rounded-[7px] border border-accent px-2.5 py-1 text-[12px] text-accent transition-colors cursor-pointer hover:text-foreground hover:border-foreground"
+                    className="whitespace-nowrap rounded-[7px] border border-accent px-2.5 max-[359px]:px-2 py-1 text-[12px] text-accent transition-colors cursor-pointer hover:text-foreground hover:border-foreground"
                   >
                     {item.label}
                   </a>
                 ) : (
                   <a
                     href={item.href}
-                    className="whitespace-nowrap px-1.5 py-1 text-[12px] text-muted transition-colors cursor-pointer hover:text-foreground sm:px-2"
+                    className="whitespace-nowrap px-1.5 max-[359px]:px-1 py-1 text-[12px] text-muted transition-colors cursor-pointer hover:text-foreground sm:px-2"
                   >
                     {item.label}
                   </a>

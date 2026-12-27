@@ -97,7 +97,7 @@ const SCREENS = [
 ];
 const screens = SCREENS.map(([name, w, h]) => {
   const width = Math.min(w * 0.8, Math.min(Math.max(600, w * 0.42), 800), h * 0.95);
-  const below = w > 560 ? 170 : 275; // ロゴの下に並ぶ文とボタンの高さ
+  const below = w > 1200 ? 242 : w > 560 ? 208 : 291; // ロゴの下に並ぶ見出し・文・ボタンの高さ（実測）
   const y = 80 + Math.max(0, (h - 120 - width * 0.258 - below) / 2) + width * 0.129;
   return [name, w, h, placeLogo({ width: w, height: h }, { x: w / 2, y, width })];
 });

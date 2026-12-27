@@ -9,6 +9,13 @@ const ALWAYS_BANNED = [
   "回収", "費用対効果", "実績豊富", "実績ある業者", "準備中", "撮影予定",
 ];
 
+// 活動エリアを限定しない方針（2026-12-28）。地名を拠点として出さない。
+const AREA_BANNED = ["浅草", "Asakusa", "ASAKUSA"];
+ALWAYS_BANNED.push(...AREA_BANNED);
+
+// 屋号の表記は「kipwork」に統一（2026-12-28）
+ALWAYS_BANNED.push("Kip Work");
+
 // 技術用語は「ユーザー向けコピー」では禁止だが、techProof（折りたたみの技術詳細）では許可。
 const USER_FACING_BANNED = ["hreflang", "Schema", "スキーマ", "MEO", "構造化", "JSON-LD"];
 

@@ -26,7 +26,7 @@
 - 高さは `.wordmark` の `aspect-ratio: 1000 / 257.77` が決める。**SVG を再生成して viewBox が変わったら、この比も必ず合わせること。**
 - mask 非対応時は面が消えるだけなので、コンポーネントは読み上げ用の隠しテキストを必ず同梱している。
 
-使用箇所：ナビのロックアップ（`Nav.tsx`）、ヒーローの静止ロゴ（`HeroSequence.tsx` の `.hero-mark`）、`ServiceFork.tsx`。
+使用箇所：ナビのロックアップ（`Nav.tsx`）、ヒーローの静止ロゴ（`HeroSequence.tsx` の `.hero-mark`）、`ServiceFork.tsx`（いまは画面に出ていない）。
 
 ### ヒーローだけの例外：灯りのともった i
 

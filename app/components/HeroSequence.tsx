@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { preload } from "react-dom";
-import { BRAND, CTAS } from "./heroContent";
+import { CTAS, HEADLINE, SUBLINE, TAGLINE } from "./heroContent";
 import { FIELDS_URL, playLogoMotion } from "./logo-motion/player";
 import Wordmark from "./Wordmark";
 
@@ -37,7 +37,7 @@ export default function HeroSequence() {
   const [drawn, setDrawn] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
-  const tagRef = useRef<HTMLParagraphElement>(null);
+  const tagRef = useRef<HTMLHeadingElement>(null);
   const firstCtaRef = useRef<HTMLAnchorElement>(null);
   const playerRef = useRef<ReturnType<typeof playLogoMotion>>(null);
 
@@ -96,11 +96,6 @@ export default function HeroSequence() {
 
   return (
     <section id="top" className={`hero hero--${phase}${drawn ? " hero--drawn" : ""} -mt-14`}>
-      {/* 検索・スクリーンリーダー向けの見出し。ロゴとアニメーションは装飾 */}
-      <h1 className="sr-only">
-        届けたい人に、届く。世界中から、選ばれる。 — Kip Work｜浅草の現場を知るWeb屋。海外集客の多言語サイトと、求人・採用ページの改善。
-      </h1>
-
       <canvas ref={canvasRef} className="hero-canvas" aria-hidden />
 
       {phase === "playing" && (
@@ -116,8 +111,26 @@ export default function HeroSequence() {
           <span className="hero-dot" />
         </div>
 
-        <p ref={tagRef} className="hero-tag">
-          {BRAND.tagline}
+        <h1 ref={tagRef} className="hero-title font-mincho">
+          {HEADLINE.map((line) => (
+            <span key={line} className="inline-block">
+              {line}
+            </span>
+          ))}
+        </h1>
+        <p className="hero-tagline font-mincho">
+          {TAGLINE.map((line) => (
+            <span key={line} className="inline-block">
+              {line}
+            </span>
+          ))}
+        </p>
+        <p className="hero-sub">
+          {SUBLINE.map((line) => (
+            <span key={line} className="inline-block">
+              {line}
+            </span>
+          ))}
         </p>
 
         <div className="hero-cta-row">
@@ -127,14 +140,9 @@ export default function HeroSequence() {
               href={c.href}
               ref={i === 0 ? firstCtaRef : undefined}
               className={`hero-cta ${c.primary ? "hero-cta--primary" : "hero-cta--secondary"}`}
-              style={{ "--rise-delay": `${0.38 + i * 0.1}s` } as CSSProperties}
+              style={{ "--rise-delay": `${0.46 + i * 0.08}s` } as CSSProperties}
             >
-              <span className="block text-left leading-snug">
-                {c.title[0]}
-                <br />
-                {c.title[1]}
-                <span className={`mt-2 block text-[11px] ${c.primary ? "opacity-80" : "text-muted"}`}>{c.sub} →</span>
-              </span>
+              {c.label}
             </a>
           ))}
         </div>

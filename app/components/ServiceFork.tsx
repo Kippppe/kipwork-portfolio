@@ -1,4 +1,4 @@
-import { fork } from "../lib/content";
+import { fork } from "../lib/legacy-content";
 import FadeIn from "./FadeIn";
 import Wordmark from "./Wordmark";
 
