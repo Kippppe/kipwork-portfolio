@@ -32,7 +32,7 @@
 | Line | `#DCCBAE` | `--line` | ヘアライン |
 | Line Strong | `#C8B392` | `--line-strong` | 強いヘアライン・写真上キャプション |
 | Ink Band | `#241B13` | `--ink-band` | 写真オーバーレイ帯 |
-| Ember | `#EF9F27` | `--ember` | 唯一の装飾色：ヒーローの灯り＝i の点のみ（仮決め） |
+| Ember | `#EF9F27` | `--ember` | 唯一の装飾色：ヒーローの灯り＝i の点のみ |
 | Ember Glow | `#FFE3B3` | `--ember-glow` | 灯りが紙を照らす色。ヒーローのみ |
 
 ### Wordmark
