@@ -1,5 +1,7 @@
 # kipwork.jp ヒーロー再設計 — 統合設計書 v5「Gather & Arrival」
 
+> **旧版（2026-12-27 廃止）。** 今のヒーローは `docs/superpowers/specs/2026-12-25-logo-animation-design.md` に従う。下の「WebGL は入れない」も効力を持たない。
+
 担当: リード・デザイナー兼エンジニア / 対象: Kip（藤田）/ 形式: 考察 → 計画書 → 実装プロンプト
 根拠: 実コード全行読込（`HeroSequence.tsx` 443行 / `heroContent.ts` 152行 / `globals.css` 327行）＋ locked identity（`~/Downloads/kipwork-identity-v1.html` 869行）＋ 専門4レンズ（モーション/ブランド/フロント実装/参照）＋ 敵対的レビュー1本。行番号は実ファイル準拠。
 

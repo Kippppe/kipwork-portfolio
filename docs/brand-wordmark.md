@@ -11,7 +11,7 @@
 | 配色トークン | `app/globals.css` の `:root`（仕様は `design-system/kipwork/MASTER.md`） |
 
 原画はポスター版で、同じ語を5段階に歪ませた5行が入っている。**静止した状態でサイトに出すのは最上段（歪みのない素の字形）だけ**。
-2〜5段目は、ヒーローのロゴアニメーションの途中にだけ現れる（`docs/superpowers/specs/2026-12-25-logo-animation-design.md`）。
+2〜4段目と5段目の手は、ヒーローのロゴアニメーションの途中にだけ現れる（`docs/superpowers/specs/2026-12-25-logo-animation-design.md`）。
 
 ## サイト側の使い方
 
@@ -26,7 +26,14 @@
 - 高さは `.wordmark` の `aspect-ratio: 1000 / 257.77` が決める。**SVG を再生成して viewBox が変わったら、この比も必ず合わせること。**
 - mask 非対応時は面が消えるだけなので、コンポーネントは読み上げ用の隠しテキストを必ず同梱している。
 
-使用箇所：ナビのロックアップ（`Nav.tsx`）、ヒーローのブランド・リビール（`HeroSequence.tsx` の `.hero-brand-mark`）、`ServiceFork.tsx`。
+使用箇所：ナビのロックアップ（`Nav.tsx`）、ヒーローの静止ロゴ（`HeroSequence.tsx` の `.hero-mark`）、`ServiceFork.tsx`。
+
+### ヒーローだけの例外：灯りのともった i
+
+ヒーローでは、i の点が灯りの色（`--ember`）になり、周りの紙が明るくなる（`--ember-glow`）。**他の場所のロゴは一色のまま**にする。
+
+- ふだん見えるのは canvas の描画（`app/components/logo-motion/`）。描けない環境では、同じ位置に重ねた `.hero-mark` の静止ロゴが見える。
+- 静止ロゴの点は、墨の点を覆う楕円（`.hero-dot`）。中心はロゴの左から 20.54%、上から 13.57%、傾き −21.8度。
 
 ## 再生成
 
@@ -49,6 +56,17 @@ python3 scripts/trace-wordmark.py design-system/kipwork/logo/kipwork-logo-master
 
 現行の出力：リング 10（グリフ8＋`p`/`o` のカウンター2）、ノード 575、約 20KB（gzip 約 8.3KB）。
 
+### ロゴアニメーションの形データ
+
+ワードマーク SVG か原画を変えたら、アニメーション用の形データも作り直す。
+
+```bash
+pip install numpy pillow scipy
+python3 scripts/build-logo-fields.py app/components/logo-motion/fields.webp
+```
+
+表示された値が `app/components/logo-motion/timeline.ts` の `SHAPE` と違っていたら、`SHAPE` を直して `npm test` を実行する。
+
 ### 精度の確認
 
 スクリプトは `<出力名>_mask.png` にトレース元の2値マスクも書き出す。これと出力SVGのラスタライズ結果を重ねて不一致ピクセルを数えると、現行設定で **インク面積の約 1.35%**（ほぼ輪郭1px分の差）。設定を変えたらこの値が悪化していないか見ること。
@@ -57,4 +75,5 @@ python3 scripts/trace-wordmark.py design-system/kipwork/logo/kipwork-logo-master
 
 - ワードマークを**フォントで組み直さない**。以前はヒーローで Fraunces を使っていたが、ロゴとは別の字形になるため廃止した。Latin のディスプレイ書体はもう読み込んでいない。
 - 原画の2〜5段目（歪み版）を、静止した状態でサイトに出さない。例外はヒーローのロゴアニメーションの途中だけで、最後は必ず最上段で止める。
+- ヒーロー以外で、i の点に色を付けない。
 - 原画にある紙のざらつき（グレイン）はパスに焼き込まない。質感が要るなら背景側で別レイヤとして足す。

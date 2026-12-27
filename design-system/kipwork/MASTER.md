@@ -32,7 +32,8 @@
 | Line | `#DCCBAE` | `--line` | ヘアライン |
 | Line Strong | `#C8B392` | `--line-strong` | 強いヘアライン・写真上キャプション |
 | Ink Band | `#241B13` | `--ink-band` | 写真オーバーレイ帯 |
-| Ember | `#C2662B` | `--ember` | 唯一の装飾色：ヒーロー収束の光のみ |
+| Ember | `#EF9F27` | `--ember` | 唯一の装飾色：ヒーローの灯り＝i の点のみ（仮決め） |
+| Ember Glow | `#FFE3B3` | `--ember-glow` | 灯りが紙を照らす色。ヒーローのみ |
 
 ### Wordmark
 
@@ -40,7 +41,7 @@
 （`public/brand/kipwork-wordmark.svg`）を `Wordmark` コンポーネント経由で使う。
 再生成・パラメータ・使用箇所は `docs/brand-wordmark.md` を参照。
 
-**Color Notes:** デュオトーン（紙 × 墨）＋ 点火用の ember 1色。
+**Color Notes:** デュオトーン（紙 × 墨）＋ ヒーローの灯り1色（ember とその照り返し）。文字・ボタン・アイコンには使わない。
 **禁止：** 純白 `#FFFFFF` / 純黒 `#000000` / 寒色（青・灰青）。紙地に浮いてブランドが割れる。
 面の明暗は「白を足す」のではなく **紙の明度段階（paper-sunk → paper → paper-raised）** で作る。
 
