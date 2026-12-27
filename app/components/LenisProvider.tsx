@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { setLenis } from "../lib/lenisBus";
 
 /**
  * Lenis スムーススクロール。
@@ -19,9 +18,6 @@ export default function LenisProvider() {
       smoothWheel: true,
     });
 
-    // ヒーローのイントロがスクロールロックを要求していれば、生成直後に反映。
-    setLenis(lenis);
-
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -32,7 +28,6 @@ export default function LenisProvider() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
-      setLenis(null);
     };
   }, []);
 
