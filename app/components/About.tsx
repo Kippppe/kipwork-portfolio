@@ -27,15 +27,6 @@ export default function About() {
           ))}
         </div>
 
-        {/* pull-quote */}
-        <FadeIn delay={0.32}>
-          <blockquote className="mt-12 border-l-2 border-accent pl-6">
-            <p className="font-mincho text-lg leading-relaxed text-accent md:text-xl">
-              {about.trustLine}
-            </p>
-          </blockquote>
-        </FadeIn>
-
         {/* 実績ページへの導線（実績はトップに置かず /work に独立） */}
         <FadeIn delay={0.36}>
           <Link

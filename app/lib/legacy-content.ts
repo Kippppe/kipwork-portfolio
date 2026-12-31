@@ -22,8 +22,6 @@ export const hero = {
   proof: ["5言語対応", "検索評価 100点", "全ページ 表示の誤り0"], // ヘアラインのインライン列・専門語を出さない
   primaryCta: { label: "無料で相談する", href: "#connect" },
   secondaryCta: { label: "実績を見る", href: "/work" },
-  // 実在のホテルサイト画面（大きく）
-  heroShot: { src: "/work/otherspace.png", url: "otherspacehotel.com/en", alt: "OTHER SPACE Hotel 浅草の英語版サイト画面" },
 };
 
 export const fork = {

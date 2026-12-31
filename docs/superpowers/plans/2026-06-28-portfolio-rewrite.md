@@ -22,8 +22,8 @@
 - **主役ビジュアルは大きく読める実物**: Hero/実績の主役は1つの大きく読める実スクショ/実写。小さく潰れた飾りモックにしない。
 - **サービス**: v1 はインバウンドが完成形・**求人/採用支援は文章中心（画像なし）**。実図版は Phase2。ナビに「採用」単独ラベルを置かない（「求人・採用支援」）。
 - **参考比率**: Stripe 60%（情報設計）／Aesop 20%（余白・タイポ）／Kinfolk 20%（エディトリアル）。
-- **実在素材（即使用可）**: `public/work/otherspace.png`（EN 1枚）／`public/proof/schema-en|room|faq.png`（3枚）／content.ts の実数値（SEO100・BP96・Schema 7型0エラー・hreflang 5言語）。`public/me.jpg` は当面**使わない**（本物が入るまで About に顔写真枠を出さない）。
-- **暫定ホテル写真**: OTHER SPACE 実写が入るまで**無料ライセンスの実ホテル写真**（Unsplash 等）で代用（"準備中"枠ではなく実画像）。本番確定前に差替え。
+- **実在素材（即使用可）**: `public/work/hotel.png`（EN 1枚）／`public/proof/schema-en|room|faq.png`（3枚）／content.ts の実数値（SEO100・BP96・Schema 7型0エラー・hreflang 5言語）。`public/me.jpg` は当面**使わない**（本物が入るまで About に顔写真枠を出さない）。
+- **暫定ホテル写真**: 掲載ホテル 実写が入るまで**無料ライセンスの実ホテル写真**（Unsplash 等）で代用（"準備中"枠ではなく実画像）。本番確定前に差替え。
 - **アクセシビリティ**: コントラスト 4.5:1 以上・focus-visible・alt・aria-label・`prefers-reduced-motion` 尊重・タッチ44px。
 - **コマンド**: `npm run dev`／`npm run build`／`npm run lint`（root: `kipwork-portfolio/`）。
 
@@ -38,7 +38,7 @@
 | `app/lib/content.ts` | 確定コピー（hero/fork/track/proof/about/connect/nav/brand/logo）。専門用語・効果保証を排除 |
 | `scripts/check-copy.mjs` | コピーの禁止語（専門用語/効果保証）を機械チェック。`npm run check:copy` |
 | `app/components/Nav.tsx` | ロゴロックアップ＋日本語ラベル＋light |
-| `app/components/Hero.tsx` | 全面リライト（強い見出し・実 otherspace.png 大・静かなCTA・5言語循環・ダーク装飾撤去） |
+| `app/components/Hero.tsx` | 全面リライト（強い見出し・実 hotel.png 大・静かなCTA・5言語循環・ダーク装飾撤去） |
 | `app/components/BrowserFrame.tsx` | 新規・スクショ用の上品なブラウザ枠（再利用） |
 | `app/components/PhotoBand.tsx` | 新規・全幅写真＋インクのオーバーレイ＋pull-quote（リズムの休符） |
 | `app/components/ServiceFork.tsx` | 新規・2入口プレート（①写真／②タイポ） |
@@ -268,7 +268,7 @@ export const hero = {
   primaryCta: { label: "無料で相談する", href: "#connect" }, // 「実装」を使わない
   secondaryCta: { label: "実績を見る", href: "#proof" },
   // 実在のホテルサイト画面（大きく）
-  heroShot: { src: "/work/otherspace.png", url: "otherspacehotel.com/en", alt: "OTHER SPACE Hotel 浅草の英語版サイト画面" },
+  heroShot: { src: "/work/hotel.png", url: "example.com/en", alt: "掲載ホテル 浅草の英語版サイト画面" },
 };
 
 export const fork = {
@@ -513,7 +513,7 @@ git commit -m "feat(ui): add BrowserFrame and PhotoBand building blocks"
   - サブ = `hero.subhead`（`text-muted` 12–13px leading-[1.85] max-w-[34em]）。
   - CTA = 主 `hero.primaryCta`（ウォルナットの控えめリンク＝`text-accent border-b border-accent pb-0.5`、塗りボタンにしない）＋ サブ `hero.secondaryCta`（`text-muted` テキストリンク）。
   - proof = `hero.proof` をヘアラインのインライン列（`|` 区切り `text-muted` 10px、数値は `.font-mincho text-accent`）。
-- 右: `<BrowserFrame src={hero.heroShot.src} url={hero.heroShot.url} alt={hero.heroShot.alt} priority />` を**大きく**。下に極小キャプション「OTHER SPACE Hotel 浅草／実在の5言語サイト」。**小さく潰さない**。
+- 右: `<BrowserFrame src={hero.heroShot.src} url={hero.heroShot.url} alt={hero.heroShot.alt} priority />` を**大きく**。下に極小キャプション「掲載ホテル 浅草／実在の5言語サイト」。**小さく潰さない**。
 - 入場アニメは既存 `FadeIn`/`motion`（y 8–12 → 0・0.6–0.8・ease-out）。`useReducedMotion` 尊重。
 
 - [ ] **Step 2: ビルド & 目視**
@@ -524,7 +524,7 @@ Run: `npm run build` → 成功。`npm run dev` → Hero が「左=強い明朝�
 
 ```bash
 git add app/components/Hero.tsx
-git commit -m "feat(hero): plain strong headline + real OTHER SPACE screenshot, drop dark FX"
+git commit -m "feat(hero): plain strong headline + real 掲載ホテル screenshot, drop dark FX"
 ```
 
 ---
@@ -548,7 +548,7 @@ git commit -m "feat(hero): plain strong headline + real OTHER SPACE screenshot, 
 
 - [ ] **Step 2: 暫定ホテル写真を配置**
 
-`public/interim/hotel-lobby.jpg` に無料ライセンス（Unsplash 等）の上品なホテルロビー写真を1枚置く（"準備中"枠にしない）。`ServiceFork` の①で参照。alt は内容を説明。**本番前に OTHER SPACE 実写へ差替える TODO を design doc 素材インベントリに準拠**。
+`public/interim/hotel-lobby.jpg` に無料ライセンス（Unsplash 等）の上品なホテルロビー写真を1枚置く（"準備中"枠にしない）。`ServiceFork` の①で参照。alt は内容を説明。**本番前に 掲載ホテル 実写へ差替える TODO を design doc 素材インベントリに準拠**。
 
 - [ ] **Step 3: ビルド & 目視 & コミット**
 
@@ -609,7 +609,7 @@ export default function ServiceTrack({
 
 - [ ] **Step 3: `TrackInbound.tsx` を作成**
 
-`ServiceTrack` を `id="inbound"` で使い、`children` に `BrowserFrame`（`hero.heroShot` と同じ実 `otherspace.png`）を**大きく**＋その下に小さく再配色版 `HreflangDiagram`（「5つの言語が、同じ構造で相互にリンク」キャプション）。`trackInbound` の各値を渡す。`reverse={false}`。
+`ServiceTrack` を `id="inbound"` で使い、`children` に `BrowserFrame`（`hero.heroShot` と同じ実 `hotel.png`）を**大きく**＋その下に小さく再配色版 `HreflangDiagram`（「5つの言語が、同じ構造で相互にリンク」キャプション）。`trackInbound` の各値を渡す。`reverse={false}`。
 
 - [ ] **Step 4: ビルド & 目視 & コミット**
 
@@ -667,7 +667,7 @@ git commit -m "feat(track): recruiting as honest text-forward section (no images
   4. 「多言語MEO」/「地図にも多言語で出る」← GBP は未在庫のため**画像を出さず文言のみ**（real-or-omit）。
 - 各ブロックに第三者再検証リンク（↗・`text-accent` 下線、`techProof.schema.verify`/`metrics` の実 URL）。
 - **下段（技術詳細・折りたたみ）**: `<details>`「技術的な詳細を見る」。中に hreflang コードブロック・7型カウント表・再配色 `HreflangDiagram`・validator 3枚（en/room/faq）。既定は閉じる。専門用語（hreflang/Schema/JSON-LD）はこの中だけに置く（`content.ts` には出さない＝Task 4 ガードと整合）。
-- 既存 `ScoreDonut`/`HreflangDiagram`/`ShotImage` を walnut/紙地へ再配色して流用。`Work` の OTHER SPACE カードは Hero/TrackInbound に役割を移したため、Proof では「実在の旗艦事例」リンクのみ残す。
+- 既存 `ScoreDonut`/`HreflangDiagram`/`ShotImage` を walnut/紙地へ再配色して流用。`Work` の 掲載ホテル カードは Hero/TrackInbound に役割を移したため、Proof では「実在の旗艦事例」リンクのみ残す。
 
 - [ ] **Step 2: ビルド & 目視 & コミット**
 
@@ -697,7 +697,7 @@ git commit -m "feat(proof): merge work+techproof into two-layer plain proof, rec
 
 - [ ] **Step 2: Experience を再配色（縦タイムライン）**
 
-既存の縦タイムラインを流用し配色のみ移植: 縦線 `border-line`、ノードのドット `bg-accent`、period `font-mono text-muted`、role `.font-mincho`、tags は `border border-line` の控えめチップ。3項目（Toronto/Aied/OTHER SPACE）はそのまま。誇張を足さない。
+既存の縦タイムラインを流用し配色のみ移植: 縦線 `border-line`、ノードのドット `bg-accent`、period `font-mono text-muted`、role `.font-mincho`、tags は `border border-line` の控えめチップ。3項目（Toronto/Aied/掲載ホテル）はそのまま。誇張を足さない。
 
 - [ ] **Step 3: ビルド & 目視 & コミット**
 
