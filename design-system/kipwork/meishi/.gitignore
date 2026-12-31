@@ -1,0 +1,4 @@
+# 個人情報を含むのでコミットしない（公開リポジトリ）
+personal.json
+preview.png
+*.pdf
