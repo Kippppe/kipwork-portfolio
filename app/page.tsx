@@ -1,23 +1,41 @@
 import Nav from "./components/Nav";
 import HeroSequence from "./components/HeroSequence";
-import TrackInbound from "./components/TrackInbound";
-import TrackRecruiting from "./components/TrackRecruiting";
-import PhotoBand from "./components/PhotoBand";
+import Services from "./components/Services";
+import HowItWorks from "./components/HowItWorks";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Connect from "./components/Connect";
 import Footer from "./components/Footer";
-import { SITE_URL, brand, CONTACT_EMAIL } from "./lib/content";
+import { SITE_URL, SITE_DESCRIPTION, brand, CONTACT_EMAIL, services, social } from "./lib/content";
 
+// 店舗や事務所を構えていないので LocalBusiness 系（住所が必須）ではなく Organization とする。
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: brand.name,
-  description: "浅草のホテル現場を知る個人のWeb支援。海外集客の多言語サイトと、求人・採用ページの改善。",
-  url: SITE_URL,
-  email: CONTACT_EMAIL,
-  areaServed: "JP",
-  knowsAbout: ["多言語ウェブ", "ローカル検索", "Next.js", "ホテルのウェブ", "求人・採用ページ"],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: brand.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+      description: SITE_DESCRIPTION,
+      email: CONTACT_EMAIL,
+      areaServed: "JP",
+      sameAs: Object.values(social).filter(Boolean),
+      makesOffer: services.items.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, description: s.body },
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: brand.name,
+      inLanguage: "ja",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function Home() {
@@ -30,14 +48,8 @@ export default function Home() {
       <Nav overlay />
       <main className="flex-1">
         <HeroSequence />
-        <TrackInbound />
-        <TrackRecruiting />
-        <PhotoBand
-          src="/interim/hotel-band.jpg"
-          alt="浅草の街並み（東京スカイツリー）"
-          quote={"派手さより、丁寧さ。\n現場を知る人間が  つくります。"}
-          caption="KIP FUJITA — ASAKUSA, TOKYO"
-        />
+        <Services />
+        <HowItWorks />
         <About />
         <Experience />
         <Connect />

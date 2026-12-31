@@ -1,6 +1,6 @@
 "use client";
 
-import { hero } from "../lib/content";
+import { hero } from "../lib/legacy-content";
 import MultilingualHeadline from "./MultilingualHeadline";
 import FadeIn from "./FadeIn";
 import { ArrowDown } from "lucide-react";

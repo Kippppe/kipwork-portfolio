@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brand, CONTACT_EMAIL, SITE_URL } from "../lib/content";
 
-const UPDATED = "2026年6月21日";
+const UPDATED = "2026年12月28日";
 
 export const metadata: Metadata = {
   title: `プライバシーポリシー — ${brand.name}`,
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         <p>取得した個人情報は、次の目的の範囲内で利用します。</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>お問い合わせ・ご依頼への対応、ご連絡、見積りや提案の提示のため。</li>
-          <li>当方のサービス（多言語・構造化データ実装等）に関する営業上のご連絡・ご案内のため。</li>
+          <li>当方のサービス（ホームページ制作、業務の自動化、店舗向けの道具等）に関する営業上のご連絡・ご案内のため。</li>
           <li>契約の締結・履行、請求その他の取引遂行のため。</li>
         </ul>
         <p>

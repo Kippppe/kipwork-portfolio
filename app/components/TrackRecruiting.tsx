@@ -1,5 +1,5 @@
 import FadeIn from "./FadeIn";
-import { trackRecruiting } from "../lib/content";
+import { trackRecruiting } from "../lib/legacy-content";
 
 export default function TrackRecruiting() {
   return (

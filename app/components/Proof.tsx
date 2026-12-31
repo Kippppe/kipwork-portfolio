@@ -208,7 +208,7 @@ export default function Proof() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         {/* ヘッダー */}
         <FadeIn>
-          <Eyebrow>実績</Eyebrow>
+          <Eyebrow>確かめられる結果</Eyebrow>
         </FadeIn>
         <FadeIn delay={0.08}>
           <h2 className="font-mincho text-3xl font-bold tracking-tight text-[color:var(--foreground)] sm:text-4xl">
@@ -217,7 +217,7 @@ export default function Proof() {
         </FadeIn>
         <FadeIn delay={0.14}>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[color:var(--muted)] sm:text-base">
-            浅草のホテル「OTHER SPACE Asakusa」のサイトを手がけた際の、実際の結果です。
+            「OTHER SPACE Hotel」のサイトを手がけた際の、実際の結果です。
             下に書いた数字はすべて、誰でも無料で使えるGoogleのツールで確かめられます。
           </p>
         </FadeIn>

@@ -4,21 +4,54 @@ import Nav from "../components/Nav";
 import BrowserFrame from "../components/BrowserFrame";
 import Proof from "../components/Proof";
 import Footer from "../components/Footer";
-import { brand, SITE_URL, work } from "../lib/content";
+import TapFlyer from "../components/TapFlyer";
+import { brand, privateWork, SITE_URL, work } from "../lib/content";
 
+const title = `実績：宿のホームページ制作と自社開発の道具｜${brand.name}`;
+const description =
+  "kipwork がつくったもの。5言語のホテル公式サイト、3言語の宿の公式サイト、かざすだけでクチコミ画面が開くお店の道具を、確かめられる事実だけで紹介します。";
+
+// openGraph は layout のものと丸ごと入れ替わるので、必要な項目はここですべて書く
 export const metadata: Metadata = {
-  title: `実績 — ${brand.name}`,
-  description:
-    "浅草のホテル「OTHER SPACE Asakusa」で手がけた多言語サイトの実績。5言語対応・検索評価100点・構造化データのエラー0を、誰でも確かめられる形で公開しています。",
+  title,
+  description,
   alternates: { canonical: `${SITE_URL}/work` },
-  robots: { index: true, follow: true },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/work`,
+    siteName: brand.name,
+    locale: "ja_JP",
+    type: "website",
+    images: "/opengraph-image",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: brand.name, item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "実績", item: `${SITE_URL}/work` },
+  ],
+};
+
+const INDEX = [
+  { href: "#hotel", label: "ホテルの公式サイト" },
+  { href: "#inn", label: "宿の公式サイト" },
+  { href: "#tap", label: "かざしてクチコミ" },
+];
 
 export default function WorkPage() {
   const project = work.projects[0];
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Nav />
       <main className="flex-1">
         {/* ページ見出し */}
@@ -35,20 +68,29 @@ export default function WorkPage() {
           <p className="mt-5 max-w-2xl text-sm leading-7 text-[color:var(--muted)] sm:text-base">
             大きなことは言いません。実際に手がけたものと、後から誰でも確かめられる事実だけを載せています。
           </p>
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+            {INDEX.map((x) => (
+              <li key={x.href}>
+                <a href={x.href} className="border-b border-accent pb-0.5 text-[14px] text-accent transition-colors hover:border-foreground hover:text-foreground">
+                  {x.label} <span aria-hidden>↓</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* 案件カード：実名・実物はこのページだけに出す（Top では伏せる方針） */}
-        <div className="mx-auto w-full max-w-6xl px-6 pb-4 pt-12">
+        <div id="hotel" className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12">
           <div className="grid items-start gap-10 md:grid-cols-2">
             <div>
               <BrowserFrame
                 src={project.cover}
                 url="otherspacehotel.com/en"
-                alt="OTHER SPACE Hotel 浅草の英語版サイト画面"
+                alt="OTHER SPACE Hotel の英語版サイト画面"
                 priority
               />
               <p className="mt-2 text-center text-[10px] text-muted">
-                OTHER SPACE Hotel 浅草／実在の5言語サイト
+                OTHER SPACE Hotel／公開中の5言語サイト
               </p>
             </div>
 
@@ -104,14 +146,42 @@ export default function WorkPage() {
         {/* 実績本体（検証できる数字と画面） */}
         <Proof />
 
+        {/* お名前を伏せて載せる案件 */}
+        <section id="inn" className="border-t border-line">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
+            <div>
+              <p className="text-[11px] tracking-[0.12em] text-accent">
+                {privateWork.year} ／ {privateWork.role}
+              </p>
+              <h2 className="font-mincho mt-3 text-[clamp(1.5rem,3.5vw,2.1rem)] font-bold leading-[1.4] text-foreground">
+                {privateWork.title}
+              </h2>
+              <p className="mt-2 text-sm text-muted">{privateWork.subtitle}</p>
+              <p className="mt-6 text-[13px] text-muted">※ {privateWork.note}</p>
+            </div>
+            <div>
+              <p className="text-[15px] leading-8 text-foreground">{privateWork.summary}</p>
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {privateWork.points.map((p) => (
+                  <li key={p} className="py-3 text-[15px] text-foreground">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <TapFlyer />
+
         {/* 相談への導線 */}
         <section className="border-t border-[color:var(--line)]">
           <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
             <h2 className="font-mincho text-2xl leading-snug tracking-tight text-[color:var(--foreground)] sm:text-3xl">
-              同じことを、あなたのお店でも。
+              あなたの困りごとも、聞かせてください。
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[color:var(--muted)]">
-              いまのサイトのどこが弱いのか、まずは無料でお伝えします。
+              何が必要か決まっていなくても大丈夫です。ご相談は無料です。
             </p>
             <Link
               href="/#connect"

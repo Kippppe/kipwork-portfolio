@@ -23,10 +23,10 @@
   --ember-glow: #FFE3B3;   /* 灯りが紙を照らす色（ヒーローのみ） */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Adobe Fonts(kit cay7yaf) — 正確な family 名は Task 2 で kit 読込後に確定し差替える */
-  --font-mincho: "source-han-serif-japanese", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
-  --font-shizuka: var(--font-mincho); /* Task 2 で TOT-雫花の family に差替え */
-  --font-gothic: "source-han-sans-japanese", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  /* 見出しは Noto Serif JP（layout.tsx で読み込み）。本文は端末のゴシック */
+  --font-mincho: var(--font-mincho-subset), var(--font-noto-serif-jp), "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  --font-shizuka: var(--font-mincho); /* 旧ロゴ用。いまは使っていない */
+  --font-gothic: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
 }
 
 @theme inline {
@@ -64,6 +64,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  word-break: auto-phrase; /* 日本語を文節で折り返す（未対応のブラウザでは無視される） */
 }
 
 .font-mincho { font-family: var(--font-mincho); }
@@ -164,24 +165,46 @@ body {
 .hero--drawn .hero-mark { visibility: hidden; }
 
 /* 灯りがともるまで隠す。visibility も使うのは、見えないボタンを押せてしまうのを防ぐため */
-.hero--waiting :is(.hero-mark, .hero-tag, .hero-cta),
-.hero--playing :is(.hero-mark, .hero-tag, .hero-cta) { opacity: 0; visibility: hidden; }
+.hero--waiting :is(.hero-mark, .hero-title, .hero-tagline, .hero-sub, .hero-cta),
+.hero--playing :is(.hero-mark, .hero-title, .hero-tagline, .hero-sub, .hero-cta) { opacity: 0; visibility: hidden; }
 
 /* JS が動かないときの保険：4秒たっても待ったままなら、最終状態を出す */
-.hero--waiting :is(.hero-mark, .hero-tag, .hero-cta) { animation: hero-failsafe 0.01s 4s forwards; }
+.hero--waiting :is(.hero-mark, .hero-title, .hero-tagline, .hero-sub, .hero-cta) { animation: hero-failsafe 0.01s 4s forwards; }
 @keyframes hero-failsafe { to { opacity: 1; visibility: visible; } }
 @media (scripting: none) {
-  .hero--waiting :is(.hero-mark, .hero-tag, .hero-cta) { opacity: 1; visibility: visible; }
+  .hero--waiting :is(.hero-mark, .hero-title, .hero-tagline, .hero-sub, .hero-cta) { opacity: 1; visibility: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero--waiting :is(.hero-mark, .hero-tag, .hero-cta) { opacity: 1; visibility: visible; }
+  .hero--waiting :is(.hero-mark, .hero-title, .hero-tagline, .hero-sub, .hero-cta) { opacity: 1; visibility: visible; }
 }
 
-.hero-tag {
+/* 見出し。何をする人かを、ロゴの次に読ませる */
+.hero-title {
   position: relative;
-  margin-top: 18px;
-  font-size: clamp(13px, 1.3vw, 16px);
-  letter-spacing: 0.08em;
+  margin-top: 24px;
+  text-wrap: balance;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--foreground);
+}
+.hero-tagline {
+  position: relative;
+  margin-top: 6px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--accent);
+}
+.hero-sub {
+  position: relative;
+  margin-top: 10px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.7;
+  text-align: center;
   color: var(--muted);
 }
 
@@ -189,13 +212,14 @@ body {
 .hero-cta-row {
   position: relative;
   display: flex;
-  gap: 14px;
-  margin-top: 36px;
+  gap: 12px;
+  margin-top: 26px;
 }
 .hero-cta {
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.02em;
-  padding: 14px 26px;
+  white-space: nowrap;
+  padding: 12px 28px;
   display: inline-flex;
   align-items: center;
   transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, translate 0.2s;
@@ -208,11 +232,15 @@ body {
   .hero-cta--secondary:hover { border-color: var(--accent); }
 }
 @media (max-width: 560px) {
-  .hero-cta-row { flex-direction: column; width: min(88vw, 420px); }
+  .hero-cta { padding: 13px 14px; font-size: 13px; }
 }
 
 /* 灯りがともったら、灯りに近い順に出す */
-.hero--lit .hero-tag,
+.hero-tagline { --rise-delay: 0.3s; }
+.hero-sub { --rise-delay: 0.36s; }
+.hero--lit .hero-title,
+.hero--lit .hero-tagline,
+.hero--lit .hero-sub,
 .hero--lit .hero-cta { animation: hero-rise 0.6s var(--ease-out) var(--rise-delay, 0.25s) both; }
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(10px); }
