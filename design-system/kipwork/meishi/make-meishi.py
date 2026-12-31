@@ -1,7 +1,7 @@
 """kipwork 名刺ジェネレーター（91×55mm / 塗り足し3mm / CMYK / 文字はすべてアウトライン）
 
 使い方（リポジトリのルートで）:
-  pip install fonttools pillow numpy scipy qrcode reportlab pypdf zxing-cpp   # pdftoppm (poppler) も必要
+  pip install fonttools pillow qrcode reportlab pypdf zxing-cpp   # pdftoppm (poppler) も必要
   mkdir -p /tmp/meishi-fonts && cd /tmp/meishi-fonts
   npm pack @expo-google-fonts/noto-serif-jp@0.4.4 @expo-google-fonts/noto-sans-jp@0.4.4
   for f in *.tgz; do mkdir "${f%.tgz}"; tar xzf "$f" -C "${f%.tgz}"; done; cd -
@@ -12,7 +12,6 @@
 import io, json, os, re, subprocess, tempfile
 from pathlib import Path
 
-import numpy as np
 import qrcode
 import zxingcpp
 from fontTools.pens.basePen import BasePen
@@ -21,7 +20,6 @@ from PIL import Image, ImageDraw, ImageFont
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ContentStream, NameObject
 from reportlab.pdfgen import canvas
-from scipy import ndimage
 
 # ── 掲載内容 ─────────────────────────────────────────────
 # 氏名・電話・メールはリポジトリが公開なので personal.json（git 管理外）に置く。
@@ -32,11 +30,11 @@ PHONE = ME["phone"]  # 000- で始まる仮番号の間は PDF 名に -DRAFT が
 EMAIL = ME["email"]
 WEB_LABEL, WEB_URL = "kipwork.jp", "https://www.kipwork.jp"
 TAGLINE = "その困りごと、一緒に片づけましょう！"
-SERVICES = ["ホームページ制作（多言語対応）", "かざしてクチコミ", "帳簿・事務の自動化"]
+ROLE = "小さなお店・会社のIT担当"
+SERVICES = "ホームページ制作・クチコミ集め・事務の自動化"
 
 OUT = Path("design-system/kipwork/meishi")
 SVG = Path("public/brand/kipwork-wordmark.svg")
-POSTER = Path("design-system/kipwork/logo/kipwork-logo-master.webp")
 FONTS = Path(os.environ.get("MEISHI_FONTS", "/tmp/meishi-fonts"))
 
 # ── 寸法・色（RGB はサイトの globals.css と同じ値）────────
@@ -129,17 +127,6 @@ class Face:
             i += n
         self.fill(path, col, evenodd=True)
 
-    def hands(self, x, y, w, col):
-        s = w * MM / (HANDS_CROP[2] * 3)
-        path = self.c.beginPath()
-        for loop in hand_loops():
-            pts = [(X(x) + px * s, Y(y) - py * s) for px, py in loop]
-            path.moveTo(*pts[0])
-            for p in pts[1:]:
-                path.lineTo(*p)
-            path.close()
-        self.fill(path, col, evenodd=True)
-
     def qr(self, s, x, y, size, col):
         q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
         q.add_data(s)
@@ -153,54 +140,6 @@ class Face:
         self.fill(path, col)
 
 
-# ── ロゴ原画の5段目（手をつなぐ図）を1色のベクターにする ──
-HANDS_CROP = (40, 1466, 1520, 425)  # 原画 1600×2000 上の x, y, w, h
-_loops = None
-
-
-def despeckle(ink, min_area):
-    for v in (True, False):  # 紙目の粒を反対の色で埋める
-        lab, _ = ndimage.label(ink == v)
-        small = np.bincount(lab.ravel()) < min_area
-        small[0] = False
-        ink = np.where(small[lab], not v, ink)
-    return ink
-
-
-def hand_loops():
-    global _loops
-    if _loops is not None:
-        return _loops
-    x, y, w, h = HANDS_CROP
-    im = Image.open(POSTER).convert("L").crop((x, y, x + w, y + h)).resize((w * 3, h * 3), Image.LANCZOS)
-    ink = ndimage.gaussian_filter(np.asarray(im, float), 2.6, mode="nearest") < 135
-    lab, _ = ndimage.label(ink)
-    ink &= ~np.isin(lab, np.unique(lab[0][lab[0] > 0]))  # 上端の4段目の切れ端を消す
-    ink = despeckle(ink, 900)
-    p = np.pad(ink, 1)
-    edges = {}
-    for r, c in zip(*np.nonzero(ink)):
-        r, c = int(r), int(c)
-        tl, tr, br, bl = (c, r), (c + 1, r), (c + 1, r + 1), (c, r + 1)
-        for empty, a, b in ((not p[r, c + 1], tl, tr), (not p[r + 1, c + 2], tr, br),
-                            (not p[r + 2, c + 1], br, bl), (not p[r + 1, c], bl, tl)):
-            if empty:
-                edges.setdefault(a, []).append(b)
-    _loops = []
-    while edges:
-        cur, loop = next(iter(edges)), []
-        while cur in edges:
-            loop.append(cur)
-            nxt = edges[cur].pop()
-            if not edges[cur]:
-                del edges[cur]
-            cur = nxt
-        a, n = np.array(loop, float), len(loop)
-        # 移動平均で階段状のギザつきをならし、4点おきに間引く
-        _loops.append([a[np.arange(i - 4, i + 5) % n].mean(0) for i in range(0, n, 4)])
-    return _loops
-
-
 # ── 各面 ─────────────────────────────────────────────
 def logo_face(f, bg, fg):
     f.bg(bg)
@@ -209,21 +148,11 @@ def logo_face(f, bg, fg):
 
 
 def face_a(f): logo_face(f, PAPER, INK)
-def face_b(f): logo_face(f, INK, PAPER)
-
-
-def face_c(f):
-    f.bg(PAPER)
-    f.wordmark((W - 40) / 2, 6.5, 40, INK)
-    f.hands(6, 21.5, 79, INK)
-    f.text(TAGLINE, MINCHO, 6.8, W / 2, 50, .14, INK, "center")
-
-
 def info_face(f):
     f.bg(RAISED)
     f.wordmark(7, 6.5, 21, INK)
-    for i, s in enumerate(SERVICES):
-        f.text(s, GOTHIC, 6.2, 84, 8.6 + i * 3.6, .04, MUTED, "right")
+    f.text(ROLE, MINCHO_B, 8, 84, 9.2, .06, INK, "right")
+    f.text(SERVICES, GOTHIC, 6, 84, 13.4, .02, MUTED, "right")
     f.text(TITLE, MINCHO, 7, 7, 19, .2, MUTED)
     nw = f.text(NAME, MINCHO_B, 15, 7, 26, .12, INK)
     f.text(ROMAJI, MINCHO, 7, 7 + nw + 3.5, 26, .08, MUTED)
@@ -275,20 +204,18 @@ def render(face, px_per_mm, tmp):
 
 def main():
     draft = "-DRAFT" if PHONE.startswith("000-") else ""
-    for key, front in zip("ABC", (face_a, face_b, face_c)):
-        write_pdf(OUT / f"kipwork-meishi-{key}{draft}.pdf", [front, info_face])
+    write_pdf(OUT / f"kipwork-meishi-A{draft}.pdf", [face_a, info_face])  # A案に決定
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
         s, pad, lab = 9, 50, 48
         cw, ch = W * s, H * s
-        sheet = Image.new("RGB", (cw * 2 + pad * 3, (ch + lab) * 2 + pad * 3), (140, 133, 122))
+        sheet = Image.new("RGB", (cw * 2 + pad * 3, ch + lab + pad * 2), (140, 133, 122))
         g = ImageDraw.Draw(sheet)
         label = ImageFont.truetype(str(next(FONTS.glob("*noto-sans-jp-*/package/400Regular/*.ttf"))), 24)
-        items = [("A　紙地にロゴ", face_a), ("B　墨ベタ反転", face_b), ("C　手をつなぐ", face_c), ("情報面（全案共通）", info_face)]
-        for i, (title, face) in enumerate(items):
-            x, top = pad + i % 2 * (cw + pad), pad + i // 2 * (ch + lab + pad)
-            g.text((x, top), title, font=label, fill="white")
-            sheet.paste(render(face, s, tmp), (x, top + lab))
+        for i, (title, face) in enumerate((("表面", face_a), ("情報面", info_face))):
+            x = pad + i * (cw + pad)
+            g.text((x, pad), title, font=label, fill="white")
+            sheet.paste(render(face, s, tmp), (x, pad + lab))
         sheet.save(OUT / "preview.png")
         found = zxingcpp.read_barcodes(render(info_face, 350 / 25.4, tmp))
         print("QR decode:", found[0].text if found else "FAILED")
