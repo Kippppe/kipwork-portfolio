@@ -3,7 +3,7 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kipwork.jp";
 
-export const CONTACT_EMAIL = "kippeifujita81@gmail.com";
+export const CONTACT_EMAIL = "kippeifujita@kipwork.jp";
 
 export const brand = {
   name: "kipwork",

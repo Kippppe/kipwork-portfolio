@@ -1,7 +1,9 @@
 "use server";
 
 import { checkContact, readContact, sendContact, TRAP_FIELD, type ContactState } from "./lib/contact";
-import { CONTACT_EMAIL } from "./lib/content";
+
+// 相談の届け先。表示用の CONTACT_EMAIL は転送で届くので、転送が止まっても相談を受け取れるよう直接送る
+const CONTACT_INBOX = "kippeifujita81@gmail.com";
 
 export async function submitContact(_prev: ContactState, form: FormData): Promise<ContactState> {
   const values = readContact(form);
@@ -17,7 +19,7 @@ export async function submitContact(_prev: ContactState, form: FormData): Promis
   const result = await sendContact(values, {
     apiKey: process.env.RESEND_API_KEY,
     from: process.env.RESEND_FROM,
-    to: CONTACT_EMAIL,
+    to: CONTACT_INBOX,
   });
   if (!result.ok) {
     console.error(`[contact] failed: ${result.reason}`);
