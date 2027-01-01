@@ -1,6 +1,5 @@
-"use client";
-
 import { connect } from "../lib/content";
+import ContactForm from "./ContactForm";
 import FadeIn from "./FadeIn";
 
 export default function Connect() {
@@ -26,29 +25,23 @@ export default function Connect() {
         </FadeIn>
 
         <FadeIn delay={0.3}>
-          <div className="mt-10">
-            <a
-              href={connect.primaryCta.href}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-paper-raised transition-colors hover:bg-accent-hover active:scale-[0.98]"
-            >
-              {connect.primaryCta.label}
-            </a>
-          </div>
+          <p className="mt-6 text-balance text-[13px] leading-6 text-muted">{connect.pricePolicy}</p>
         </FadeIn>
 
-        <FadeIn delay={0.4}>
-          <div className="mt-6">
+        <FadeIn amount={0.05} className="mx-auto mt-12 max-w-xl">
+          <ContactForm />
+        </FadeIn>
+
+        <FadeIn>
+          <p className="mt-10 text-sm text-muted">
+            {connect.emailLead}
             <a
               href={`mailto:${connect.email}`}
-              className="text-sm text-muted underline-offset-4 hover:text-foreground hover:underline"
+              className="block underline-offset-4 hover:text-foreground hover:underline"
             >
               {connect.email}
             </a>
-          </div>
-
-          <div className="mt-6 space-y-2">
-            <p className="text-balance text-[13px] leading-6 text-muted">{connect.pricePolicy}</p>
-          </div>
+          </p>
         </FadeIn>
       </div>
     </section>

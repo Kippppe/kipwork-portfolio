@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brand, CONTACT_EMAIL, SITE_URL } from "../lib/content";
 
-const UPDATED = "2026年12月28日";
+const UPDATED = "2027年1月1日";
 
 export const metadata: Metadata = {
   title: `プライバシーポリシー — ${brand.name}`,
@@ -63,14 +63,17 @@ export default function PrivacyPage() {
         <p>当方は、次の方法で個人情報を取得します。</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            お問い合わせ時にメールでご提供いただく情報（氏名、メールアドレス、所属、お問い合わせ内容等）。
+            当サイトのフォームまたはメールでのお問い合わせ時にご提供いただく情報（氏名、メールアドレス、お店・会社名、お問い合わせ内容、ホームページのアドレス等）。
           </li>
           <li>
             営業上の連絡を目的として、公開されている事業者の連絡先情報（事業者名、部署、公開の連絡先等）を、
             ウェブサイト・名刺交換・ご紹介等の適正な手段により取得した情報。
           </li>
         </ul>
-        <p>当サイトはデータ送信フォームを設置しておらず、お問い合わせは外部メールにより行われます。</p>
+        <p>
+          フォームに入力された内容は、メール配信サービス「Resend」（運営：Plus Five Five, Inc.、米国）を通じて、
+          当方のメールアドレスに送信されます。
+        </p>
       </Section>
 
       <Section title="3. 利用目的">

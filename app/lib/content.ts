@@ -284,19 +284,32 @@ export const experience = {
 };
 
 // CONNECT ─ 共通CTA。
-const mailSubject = "ご相談（kipwork）";
-const mailBody = "お名前：\nお店・会社名：\nいま困っていること：\nホームページのアドレス（あれば）：\n";
-
 export const connect = {
   eyebrow: "ご相談",
   title: "あなたの課題、一緒に解決しましょう！",
   lead:
-    "「ホームページを直したい」「毎日の入力が大変」「何から手をつければいいか分からない」。どんなことでも大丈夫です。接客の現場で働いてきた経験と、自分の手でつくれる強みを活かして、私が一緒に考えます。まずは気軽にメールをください！",
+    "「ホームページを直したい」「毎日の入力が大変」「何から手をつければいいか分からない」。どんなことでも大丈夫です。接客の現場で働いてきた経験と、自分の手でつくれる強みを活かして、私が一緒に考えます。まずは気軽にお送りください！",
   pricePolicy:
     "ご相談は無料です。料金は、何をどこまでつくるかで変わるため、お話をうかがってから見積もりをお出しします。始めるかどうかは、それを見て決めてください。",
-  primaryCta: {
-    label: "無料で相談する",
-    href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
+  form: {
+    fields: {
+      name: "お名前",
+      email: "メールアドレス",
+      message: "いま困っていること",
+      shop: "お店・会社名",
+      site: "ホームページのアドレス",
+    },
+    required: "必須",
+    optional: "任意",
+    submit: "無料で相談する",
+    sending: "送信しています…",
+    sentTitle: "送信しました。ありがとうございます！",
+    sentBody: "内容を読んで、ご記入のメールアドレスに私が直接お返事します。",
+    failed: "うまく送れませんでした。入力した内容は残っています。もう一度お試しいただくか、こちらのアドレスまでメールでお送りください。",
+    privacyBefore: "いただいた情報の扱いは、",
+    privacyAfter: "をご覧ください。",
+    trap: "この欄には何も入力しないでください",
   },
+  emailLead: "メールでも受け付けています。",
   email: CONTACT_EMAIL,
 };
