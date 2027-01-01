@@ -30,10 +30,24 @@
 
 ### ヒーローだけの例外：灯りのともった i
 
-ヒーローでは、i の点が灯りの色（`--ember`）になり、周りの紙が明るくなる（`--ember-glow`）。**他の場所のロゴは一色のまま**にする。
+ヒーローでは、i の点が灯りの色（`--ember`）になり、周りの紙が明るくなる（`--ember-glow`）。**他の場所のロゴは一色のまま**にする（動画のエンドカードを除く）。
 
 - ふだん見えるのは canvas の描画（`app/components/logo-motion/`）。描けない環境では、同じ位置に重ねた `.hero-mark` の静止ロゴが見える。
 - 静止ロゴの点は、墨の点を覆う楕円（`.hero-dot`）。中心はロゴの左から 20.54%、上から 13.57%、傾き −21.8度。
+
+### 動画のエンドカードとサウンドロゴ
+
+動画の最後に付ける 5.7 秒のカード。ヒーローと同じ描画なので、i の点に灯りの色が付くもう1つの例外になる。文字は `kipwork.jp` だけにして、仕事の動画にも個人の動画にも使えるようにしている。
+
+```bash
+scripts/add-endcard.mjs 動画.mp4   # 同じ場所に「動画_endcard.mp4」を作る。元の動画は変えない
+scripts/build-endcard.mjs          # design-system/kipwork/endcard/ の素材を作り直す
+```
+
+- 素材：`kipwork-endcard-16x9.mp4`・`kipwork-endcard-9x16.mp4`（音入り、60fps）、`kipwork-soundlogo.wav`（音だけ）。CapCut などに置いて使う。
+- 絵の正本はヒーロー（`app/components/logo-motion/`）、音は `scripts/endcard/sound.mjs`。時間はどちらも `timeline.ts` の `T` に従う。ヒーローを変えたら素材も作り直す。
+- 音は計算で作っているので、音源の権利はかからない。
+- 必要なもの：Google Chrome、ffmpeg、Node 22.18 以上。
 
 ## 再生成
 
@@ -75,5 +89,5 @@ python3 scripts/build-logo-fields.py app/components/logo-motion/fields.webp
 
 - ワードマークを**フォントで組み直さない**。以前はヒーローで Fraunces を使っていたが、ロゴとは別の字形になるため廃止した。Latin のディスプレイ書体はもう読み込んでいない。
 - 原画の2〜5段目（歪み版）を、静止した状態でサイトに出さない。例外はヒーローのロゴアニメーションの途中だけで、最後は必ず最上段で止める。
-- ヒーロー以外で、i の点に色を付けない。
+- ヒーローと動画のエンドカード以外で、i の点に色を付けない。
 - 原画にある紙のざらつき（グレイン）はパスに焼き込まない。質感が要るなら背景側で別レイヤとして足す。
